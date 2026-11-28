@@ -4,6 +4,63 @@ const byId = (id) => document.getElementById(id);
 const decisions = ["Approve", "Reject", "Request changes"];
 const mailtoLimit = 1800;
 let downloadUrl;
+let uploadFolderUrl = "";
+let decemberIntro = "";
+const januaryIntro = "A short plan for reviewing and scheduling the next month before it starts. December drafts stay on the December tab.";
+
+function setUploadLinks(url) {
+  uploadFolderUrl = url;
+  for (const id of ["upload-cta", "upload-cta-january"]) {
+    const link = document.getElementById(id);
+    if (link) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+  }
+}
+
+function showTab(name) {
+  const isJanuary = name === "january";
+  byId("tab-december").setAttribute("aria-selected", String(!isJanuary));
+  byId("tab-january").setAttribute("aria-selected", String(isJanuary));
+  byId("panel-december").hidden = isJanuary;
+  byId("panel-january").hidden = !isJanuary;
+  document.querySelector(".progress-row").classList.toggle("january-view", isJanuary);
+  document.body.classList.toggle("january-view", isJanuary);
+  byId("subtitle").textContent = isJanuary ? "January 2027 game plan" : "December 2026 drafts";
+  if (decemberIntro) byId("intro").textContent = isJanuary ? januaryIntro : decemberIntro;
+  const hint = byId("upload-hint");
+  if (hint) {
+    hint.textContent = isJanuary
+      ? "Name each file with the date it belongs to, like 2027-01-05, so we can match it to that day."
+      : "Name each file with the date it belongs to, like 2026-12-05, so we can match it to that day.";
+  }
+  const hash = isJanuary ? "#january" : "#december";
+  if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+function renderJanuary(plan) {
+  if (!plan) return;
+  byId("plan-heading").textContent = plan.title;
+  byId("plan-lead").textContent = plan.lead;
+  const need = byId("plan-need");
+  need.replaceChildren();
+  for (const item of plan.needFromYou) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    need.append(li);
+  }
+  const rhythm = byId("plan-rhythm");
+  rhythm.replaceChildren();
+  for (const item of plan.rhythm) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    rhythm.append(li);
+  }
+  byId("plan-note").textContent = plan.januaryNote;
+}
+
 
 function renderPost(post) {
   const card = byId("post-template").content.firstElementChild.cloneNode(true);
@@ -76,6 +133,13 @@ function renderPost(post) {
     confirm.hidden = false;
   }
 
+  const dayUpload = card.querySelector(".day-upload-link");
+  if (dayUpload) {
+    dayUpload.href = uploadFolderUrl;
+    card.querySelector(".day-upload-note").textContent =
+      "Name the file with this date, " + post.date + ", so we can match it to this day.";
+  }
+
   if (post.published) {
     card.querySelector("fieldset").remove();
     card.querySelector(".notes-label").remove();
@@ -142,6 +206,7 @@ function validate(reviews) {
     const input = selection ? notes : radios[0];
     input.setAttribute("aria-invalid", "true");
     input.focus();
+    showTab("december");
     // Keep the focused control visible below the sticky progress bar.
     const barHeight = document.querySelector(".review-bar").offsetHeight;
     if (input.getBoundingClientRect().top < barHeight + 12) {
@@ -200,6 +265,8 @@ async function init() {
   const response = await fetch("posts.json");
   if (!response.ok) throw new Error("Drafts could not load.");
   const data = await response.json();
+  setUploadLinks(data.uploadFolderUrl || "https://drive.google.com/drive/folders/1pee6Y9PLt5tljyG3tBmyKYfPK9kufFVV");
+  renderJanuary(data.january);
 
   const lineup = [["2026-11-27","A Wharf with no water","Story","Downtown Fact Friday","Why does Staunton have a Wharf with no waterfront?\n\nThe name comes from its history as a shipping point, not a waterfront. A little downtown history from Collins Market.","Vertical Story in production. Source: https://www.dhr.virginia.gov/historic-registers/132-0014/"],["2026-11-28","Small Business Saturday","Post","Holiday","Small Business Saturday is a good day to explore downtown. Make Collins Market part of your stroll.","Warm storefront image; no unconfirmed discounts or hours.","assets/nov-19-review-r5.jpg"],["2026-11-30","Christmas parade reminder","Post","Downtown event","Downtown Staunton's Christmas Parade starts at 7 p.m. tonight. See you downtown for Winter Magic!","Keep 2025 archive photo label. No competing This or That post today.","assets/nov-20-review-r5.jpg"],["2026-12-02","Storefront welcome","Story","Store","A little stop on your downtown stroll. What brings you into Collins Market today?","Use approved storefront Story.","assets/IMG_2063.jpg"],["2026-12-04","Hotel 24 South: Since 1924","Reel","Downtown Fact Friday","Imagine checking in here in 1924.\n\nWhat would you ask a hotel guest from back then? A little downtown history from Collins Market.","Confirm photo permission; final Reel needed. Hotel not yet featured.","assets/nov-14-branding-r4.jpg"],["2026-12-05","Downtown feature: Story share","Story","Downtown","Missed yesterday's Downtown Fact Friday? Take a look at Hotel 24 South through a little local history.","Reshare the approved hotel feature."],["2026-12-07","This or That: Calypso flavors","Post","Monday This or That","Paradise Punch or Grapeberry? Pick your Calypso side.\n\nTell us your choice below.","Confirm stock; use current warm design.","assets/calypso-paradise-grapeberry-screenshot.jpg"],["2026-12-09","A good cup downtown","Post","Shop","A good cup and a little downtown pause.\n\nWhat's your usual coffee order?","Confirm coffee offering; warm understated visual.","assets/IMG_2061.jpg"],["2026-12-10","Behind the counter","Story","Store","A little behind-the-counter moment at Collins Market.","Current store photo needed."],["2026-12-11","A Beverley Street detail","Post","Downtown Fact Friday","Topic to confirm: a downtown detail people pass every day. Final caption follows photo selection and fact-checking.","Choose a fresh subject and verify its story. Do not repeat Blackfriars or Clocktower."],["2026-12-14","This or That: sweet vs. salty","Post","Monday This or That","Something sweet or something salty?\n\nWhich side are you choosing today?","Rich to select and photograph two in-stock products."],["2026-12-16","Something sweet","Story","Shop","A little sweetness for your Wednesday. What's your go-to treat?","Confirm pictured treat is stocked.","assets/IMG_2070.jpg"],["2026-12-18","Your downtown holiday stop","Post","Store","Holiday errands call for a little pause.\n\nMake Collins Market part of your next downtown stroll.","Warm interior or window photograph needed."],["2026-12-21","This or That: holiday shopping fuel","Post","Monday This or That","A little fuel for your downtown shopping trip.\n\nWhich snack or drink would you pick?","Confirm two products; final caption will name the pair."],["2026-12-23","Holiday hours","Story","Holiday","Holiday hours will be added once confirmed.","Hold until Rich confirms exact hours. Do not publish placeholder."],["2026-12-24","Christmas greeting","Post","Holiday","Wishing our neighbors a peaceful Christmas Eve and a holiday filled with the people who matter most.\n\nWith love from Collins Market.","Subtle warm seasonal treatment; no hours claim."],["2026-12-25","Merry Christmas","Story","Holiday","Merry Christmas from Collins Market.\n\nWishing you a warm day with the people who matter most.","Simple greeting; Fact Friday pauses for Christmas."],["2026-12-28","This or That: your last pick of 2026","Post","Monday This or That","One last This or That for 2026.\n\nWhich one are you reaching for?","Two confirmed products needed."],["2026-12-30","A favorite store moment","Story","Store","One of our favorite little moments from this year.\n\nThanks for making Collins Market part of yours.","Choose a real store photo from this year."],["2026-12-31","Thank you, Staunton","Post","Holiday","Thank you, Staunton.\n\nTo everyone who stopped in, brought a friend, or made us part of their downtown routine: we're grateful.\n\nSee you in 2027.","Warm store photo and subtle thank-you typography."]];
   data.posts = lineup.map(([date,title,type,series,caption,note,image]) => ({
@@ -247,9 +314,9 @@ async function init() {
 
   Object.assign(data.posts[0], {published:true,graphicNeeded:false,placeholders:[],title:"The Wharf with no water? · Published",caption:"Final v5 video with embedded narration and captions. Published to Facebook and Instagram Stories on November 27.",imageNote:"Published November 27: Facebook at 1:45 p.m. and Instagram at 1:46 p.m. Eastern. Stories only.",existing:true,existingNote:"Completed. Included for reference; no new approval is needed."});
   data.posts[0].sources = [{label:'Watch the final Wharf video (v5)',url:'https://drive.google.com/file/d/1Q43W8leymZKbnm9j2f5eKH2-g_3hDK4X/view'},{label:'Virginia DHR: Wharf Area Historic District',url:'https://www.dhr.virginia.gov/historic-registers/132-0014/'}];
-  data.intro = 'Hi Rich! Thanksgiving and the Wharf Downtown Fact Friday Story are already posted. The completed Wharf video is included below for reference. Upcoming review begins with Small Business Saturday and the parade reminder. December includes 10 feed posts/Reels and 7 Stories. Please review the concepts and captions below. Final artwork is still needed where noted.';
-  document.querySelector('.subtitle').textContent = 'November 27 through December 31, 2026';
+  data.intro = 'Hi Rich! Thanksgiving and the Wharf Downtown Fact Friday Story are already posted. Here are the December drafts: 10 feed posts/Reels and 7 Stories. Please review the concepts and captions below, then submit your decisions in the form at the bottom. Final artwork is still needed where noted. If you already have a graphic that fits a day, upload it and name the file with that date, like 2026-12-05.';
   document.querySelector('.publication-note').textContent = 'Review only. Nothing publishes automatically. Concept approval is separate from final artwork and release approval. December 11 remains a topic to confirm.';
+  data.posts = data.posts.filter((post) => post.date.startsWith("2026-12"));
   document.querySelector('button[type="submit"]').textContent = 'Create review summary';
   const overview = document.createElement('section');
   overview.className = 'details panel';
@@ -259,28 +326,14 @@ async function init() {
   detail.textContent = 'Warm store photography, downtown history and product comparisons. Hotel 24 South is December 4. Please confirm products for December 14 and 28, the gift-card option for December 21, holiday hours, and requested store photos. Blackfriars has already been covered. The Pet Grand Marshal and Wilson birthday concepts are removed.';
   overview.append(heading,detail);
   byId('posts').before(overview);
-  byId("intro").textContent = data.intro.split(" Nothing on this page gets published.")[0];
+  decemberIntro = data.intro;
+  byId("intro").textContent = decemberIntro;
   const posts = byId("posts");
   const reviews = [];
-  let monthKey;
-  let section;
   for (const post of data.posts) {
-    const key = post.date.slice(0, 7);
-    if (key !== monthKey) {
-      monthKey = key;
-      section = document.createElement("section");
-      const heading = document.createElement("h2");
-      heading.id = "month-" + key;
-      heading.className = "month-heading";
-      heading.textContent = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" })
-        .format(new Date(post.date));
-      section.setAttribute("aria-labelledby", heading.id);
-      section.append(heading);
-      posts.append(section);
-    }
     const review = renderPost(post);
     if (!post.published) reviews.push(review);
-    section.append(review.card);
+    posts.append(review.card);
   }
 
   const form = byId("review");
@@ -300,6 +353,9 @@ async function init() {
   });
   updateCount();
   form.hidden = false;
+  byId("tab-december").addEventListener("click", () => showTab("december"));
+  byId("tab-january").addEventListener("click", () => showTab("january"));
+  showTab(location.hash === "#january" ? "january" : "december");
 }
 
 init().catch(() => {

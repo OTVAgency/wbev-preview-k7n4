@@ -6,11 +6,10 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Collins Market post review</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="review.js?v=20261127-owner-revisions-v2" defer></script>
+  <script src="review.js?v=20261128-dec-jan-tabs" defer></script>
 <style>
 #review > .details, #posts fieldset, #posts .notes-label, #posts .graphic-label, #result, .review-bar #count, .review-bar #progress {display:none!important}
 #feedback iframe {width:100%;height:900px;border:0;background:white}
-.review-bar .progress-row {justify-content:center}
 </style>
 </head>
 <body>
@@ -18,56 +17,77 @@
     <div class="wrap">
       <img class="logo" src="assets/collins-market-logo.png" alt="Collins Market">
       <h1>Collins Market post review</h1>
-      <p class="subtitle">November 27 through December 31, 2026</p>
+      <p class="subtitle" id="subtitle">December 2026 drafts</p>
       <p class="intro" id="intro"></p>
-      <p class="publication-note">Nothing on this page gets published. Cory schedules only what you approve.</p>
+      <p class="publication-note">Review only. Nothing publishes automatically. Concept approval is separate from final artwork and release approval. December 11 remains a topic to confirm.</p>
+      <a class="primary upload-cta" id="upload-cta" href="#" target="_blank" rel="noopener noreferrer">Upload your ready-to-post graphics</a>
+      <p class="upload-hint" id="upload-hint">Name each file with the date it belongs to, like 2026-12-05, so we can match it to that day.</p>
     </div>
   </header>
   <div class="review-bar">
     <div class="wrap progress-row">
-      <a class="primary" href="#feedback">Submit approvals and changes</a>
+      <div class="tabs" role="tablist" aria-label="Review months">
+        <button type="button" role="tab" id="tab-december" aria-controls="panel-december" aria-selected="true">December</button>
+        <button type="button" role="tab" id="tab-january" aria-controls="panel-january" aria-selected="false">January</button>
+      </div>
+      <a class="primary submit-approvals" href="#feedback">Submit approvals and changes</a>
       <span id="count" role="status">Loading drafts...</span>
-      <progress id="progress" aria-label="Posts reviewed" max="19" value="0"></progress>
+      <progress id="progress" aria-label="Posts reviewed" max="17" value="0"></progress>
     </div>
   </div>
   <main class="wrap">
     <noscript>Enable JavaScript to load and review the drafts.</noscript>
     <p id="load-error" role="alert" hidden></p>
-    <form id="review" novalidate hidden>
-      <div id="posts"></div>
-      <section class="details panel" aria-labelledby="events-heading">
-        <h2 id="events-heading">Upcoming downtown events</h2>
-        <label for="events">Any downtown events we should include in a post or story?</label>
-        <textarea id="events" rows="4"></textarea>
-        <div class="contact">
-          <div>
-            <label for="name">Name (optional)</label>
-            <input id="name" type="text" autocomplete="name" placeholder="Rich">
+    <div id="panel-december" role="tabpanel" aria-labelledby="tab-december">
+      <form id="review" novalidate hidden>
+        <div id="posts"></div>
+        <section class="details panel" aria-labelledby="events-heading">
+          <h2 id="events-heading">Upcoming downtown events</h2>
+          <label for="events">Any downtown events we should include in a post or story?</label>
+          <textarea id="events" rows="4"></textarea>
+          <div class="contact">
+            <div>
+              <label for="name">Name (optional)</label>
+              <input id="name" type="text" autocomplete="name" placeholder="Rich">
+            </div>
+            <div>
+              <label for="contact">Email or phone (optional)</label>
+              <input id="contact" type="text">
+            </div>
           </div>
-          <div>
-            <label for="contact">Email or phone (optional)</label>
-            <input id="contact" type="text">
-          </div>
+          <button class="primary" type="submit">Create review summary</button>
+        </section>
+      </form>
+      <section id="result" class="details panel" aria-labelledby="result-heading" hidden>
+        <h2 id="result-heading" tabindex="-1">Your review summary is ready</h2>
+        <p id="delivery" role="status"></p>
+        <div class="result-actions">
+          <a id="email-draft" class="primary">Open email draft</a>
+          <a id="download" class="secondary" download="collins-market-review.txt">Download summary</a>
         </div>
-        <button class="primary" type="submit">Create review summary</button>
+        <label for="summary">Full summary</label>
+        <textarea id="summary" readonly rows="12"></textarea>
       </section>
-    </form>
-    <section id="result" class="details panel" aria-labelledby="result-heading" hidden>
-      <h2 id="result-heading" tabindex="-1">Your review summary is ready</h2>
-      <p id="delivery" role="status"></p>
-      <div class="result-actions">
-        <a id="email-draft" class="primary">Open email draft</a>
-        <a id="download" class="secondary" download="collins-market-review.txt">Download summary</a>
-      </div>
-      <label for="summary">Full summary</label>
-      <textarea id="summary" readonly rows="12"></textarea>
-    </section>
-    <section id="feedback" class="details panel" aria-labelledby="feedback-heading">
-      <h2 id="feedback-heading">Approvals and change requests</h2>
-      <p>Review the visuals and captions above, then submit your decisions in the form below. You can review selected posts and return for the rest. Nothing publishes automatically.</p>
-      <p><a href="https://form.jotform.com/263308298774066" target="_blank" rel="noopener noreferrer">Open the review form in a separate tab</a></p>
-      <iframe title="Collins Market content review form" src="https://form.jotform.com/263308298774066" loading="lazy" allow="fullscreen"></iframe>
-    </section>
+      <section id="feedback" class="details panel" aria-labelledby="feedback-heading">
+        <h2 id="feedback-heading">Approvals and change requests</h2>
+        <p>Review the visuals and captions above, then submit your decisions in the form below. You can review selected posts and return for the rest. Nothing publishes automatically.</p>
+        <p><a href="https://form.jotform.com/263308298774066" target="_blank" rel="noopener noreferrer">Open the review form in a separate tab</a></p>
+        <iframe title="Collins Market content review form" src="https://form.jotform.com/263308298774066" loading="lazy" allow="fullscreen"></iframe>
+      </section>
+    </div>
+    <div id="panel-january" role="tabpanel" aria-labelledby="tab-january" hidden>
+      <section class="plan panel" aria-labelledby="plan-heading">
+        <h2 id="plan-heading"></h2>
+        <p class="plan-lead" id="plan-lead"></p>
+        <h3>What we need from you</h3>
+        <ol id="plan-need"></ol>
+        <h3>How a month works</h3>
+        <ol id="plan-rhythm"></ol>
+        <p class="plan-note" id="plan-note"></p>
+        <a class="primary upload-cta" id="upload-cta-january" href="#" target="_blank" rel="noopener noreferrer">Upload your ready-to-post graphics</a>
+        <p class="upload-hint">Name each file with the date it belongs to, like 2027-01-05, so we can match it to that day.</p>
+      </section>
+    </div>
   </main>
   <template id="post-template">
     <article class="post panel">
@@ -88,6 +108,10 @@
           <h4>Please confirm</h4>
           <ul></ul>
         </div>
+        <p class="day-upload">
+          <a class="day-upload-link" href="#" target="_blank" rel="noopener noreferrer">Have a graphic that fits this day? Upload it</a>
+          <span class="day-upload-note"></span>
+        </p>
         <fieldset>
           <legend>Decision</legend>
           <div class="choices"></div>
@@ -106,4 +130,3 @@
   </template>
 </body>
 </html>
-
