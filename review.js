@@ -351,7 +351,6 @@ async function init() {
   "2026-12-10": "Current behind-the-counter store photo needed.",
   "2026-12-11": "Choose a different downtown fact from the existing fact list, then verify the fact and select its visual. Topic and final caption pending.",
   "2026-12-14": "Rich to select and photograph two in-stock products, one sweet and one salty.",
-  "2026-12-16": "Replacement graphic needed. The previous Something sweet graphic has already been used.",
   "2026-12-18": "New graphic requested using a warm store interior or window photograph.",
   "2026-12-21": "Gift-card graphic proposed for this slot instead of the shopping-fuel comparison. Confirm the existing graphic and final caption.",
   "2026-12-23": "Please provide exact holiday hours so the holiday-hours graphic can be created.",
@@ -365,10 +364,6 @@ async function init() {
     if (revisionNotes[post.date]) {
       post.imageNote = revisionNotes[post.date];
       post.placeholders = [revisionNotes[post.date]];
-    }
-    if (post.date === "2026-12-16") {
-      post.image = "";
-      post.graphicNeeded = true;
     }
     if (post.date === "2026-12-04") {
       post.image = "assets/nov-14-branding-r4.jpg";
@@ -406,13 +401,11 @@ async function init() {
       Object.assign(post, holidayCards[post.date], { graphicNeeded: false });
     }
     if (post.date === "2026-12-16") {
-      post.image = "";
-      post.graphicNeeded = true;
-      post.imageNote = "Approved (Cory): use the Pernigotti graphic for this Something sweet story. We have not yet found that file in Drive, so it is not shown here. The earlier Little Debbie sweetness graphic should not be reused.";
-      post.placeholders = [
-        "Approved (Cory): Pernigotti graphic.",
-        "The file still needs to be located and attached."
-      ];
+      post.image = "assets/pernigotti.jpg";
+      post.graphicNeeded = false;
+      post.caption = "A little taste of Italy, right here at Collins market. 🇮🇹🍫\n\nPernigotti has been crafting chocolate since 1860. From creamy pistachio and tiramisu to raspberry-filled dark chocolate, there’s a little something for every chocolate lover.\n\n#CollinsMarket #DowntownStaunton #ShopLocal";
+      post.imageNote = "Approved (Cory).";
+      post.placeholders = ["Approved (Cory)."];
     }
   }
   const openSign = data.posts.find(post => post.date === "2026-12-02");
