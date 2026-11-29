@@ -6,7 +6,7 @@ const mailtoLimit = 1800;
 let downloadUrl;
 let uploadFolderUrl = "";
 let decemberIntro = "";
-const januaryIntro = "A short plan for reviewing and scheduling the next month before it starts. December drafts stay on the December tab.";
+const januaryIntro = "January’s proposed lineup is ready for Cory’s review: 10 feed posts/Reels and 6 supporting Stories. Scroll down for dates, draft captions and visual directions.";
 
 function setUploadLinks(url) {
   uploadFolderUrl = url;
@@ -41,7 +41,8 @@ function showTab(name) {
 }
 
 function renderJanuary(plan) {
-  if (!plan) return;
+  // January v1 is owner planning only; December feedback mappings stay unchanged.
+  plan = {"title":"January 2027 draft","lead":"Warm store moments, Monday product comparisons and two downtown history features. This is a proposed cadence for review.","needFromYou":["Three distinct pairs of currently stocked products.","Fresh interior, exterior, window and team photos, with permission for identifiable people.","January hours or closures and any verified events you want included."],"rhythm":["Review the dated concepts and captions below with Cory.","Select authentic media and complete stock, history and permissions checks.","Review final artwork before separately approving any scheduling or publishing."],"januaryNote":"Draft v1 • November 29, 2026. January feedback is not yet wired to the client form. No release approval recorded."};
   byId("plan-heading").textContent = plan.title;
   byId("plan-lead").textContent = plan.lead;
   const need = byId("plan-need");
@@ -520,4 +521,5 @@ init().catch(() => {
   message.textContent = "The drafts could not load. Open this page on a static server and refresh.";
   message.hidden = false;
 });
+
 
