@@ -112,7 +112,8 @@ function jotformPrefillUrl(reviews) {
   }
   const contact = byId("contact")?.value.trim();
   if (contact && contact.includes("@")) params.set("q4_email2", contact);
-  const query = params.toString();
+  // Jotform decodes percent-escaped spaces but preserves plus signs.
+  const query = params.toString().replace(/\+/g, "%20");
   return query ? jotformUrl + "?" + query : jotformUrl;
 }
 
