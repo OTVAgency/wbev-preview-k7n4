@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Collins Market post review</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="review.js?v=20261129-shared-review-v4" defer></script>
+  <script src="review.js?v=20261129-guided-flow-v1" defer></script>
 <style>
 #review > .details, #posts .graphic-label, #result {display:none!important}
 #feedback iframe {width:100%;height:900px;border:0;background:white}
@@ -14,6 +14,19 @@
 .progress-row.january-view #count {display:inline}
 .progress-row.january-view #progress {display:inline-block}
 #january-drafts .graphic-label {display:none!important}
+
+.post:not(.in-review) fieldset, .post:not(.in-review) .notes-label, .post:not(.in-review) .error {display:none!important}
+.in-review .review-card-button {display:none}
+.client-review {width:min(900px,94vw);max-height:92vh;overflow:auto;border:1px solid #d8c8b8;border-radius:16px;padding:24px;background:#faf7f1;color:#302820}
+.client-review::backdrop {background:rgba(25,20,15,.65)}
+.review-dialog-bar,.review-navigation {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.review-dialog-bar {position:sticky;top:-24px;background:#faf7f1;padding:12px 0;z-index:2}
+.review-stage .post {margin:12px 0}
+.review-stage label {display:block;margin:16px 0}
+.review-stage input[type=text],.review-stage textarea {width:100%;padding:12px;box-sizing:border-box}
+.feedback-summary li {margin:16px 0;display:flex;gap:12px;justify-content:space-between;align-items:start}
+.flow-error {color:#a32920}
+@media(max-width:600px){.client-review{padding:16px;width:96vw}.review-navigation button{flex:1}.feedback-summary{padding-left:0}}
 </style>
 </head>
 <body>
@@ -160,6 +173,7 @@ Tell us what you’d like to see next month.</p><h4>Visual direction</h4><p>Clea
   </template>
 </body>
 </html>
+
 
 
 
