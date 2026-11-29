@@ -366,7 +366,7 @@ async function init() {
       post.imageNote = revisionNotes[post.date];
       post.placeholders = [revisionNotes[post.date]];
     }
-    if (["2026-12-09","2026-12-16"].includes(post.date)) {
+    if (post.date === "2026-12-16") {
       post.image = "";
       post.graphicNeeded = true;
     }
@@ -377,6 +377,41 @@ async function init() {
       post.placeholders = [
         "Finished Reel still needed.",
         "Please confirm we may use the Hotel 24 South photo."
+      ];
+    }
+    const reused = "Reused graphic. OK to use unless a newer graphic is supplied.";
+    const holidayCards = {
+      "2026-12-09": {
+        image: "assets/holiday/c8-hot-drinks-feed.jpg",
+        imageNote: reused,
+        placeholders: [reused]
+      },
+      "2026-12-18": {
+        image: "assets/holiday/c2-cozy-season-feed.jpg",
+        imageNote: reused + " Cory liked this restyle.",
+        placeholders: [reused]
+      },
+      "2026-12-24": {
+        image: "assets/holiday/c1-merry-christmas-feed.jpg",
+        imageNote: reused + " Cory liked this restyle.",
+        placeholders: [reused]
+      },
+      "2026-12-31": {
+        image: "assets/holiday/c4-happy-new-year-feed.jpg",
+        imageNote: reused,
+        placeholders: [reused]
+      }
+    };
+    if (holidayCards[post.date]) {
+      Object.assign(post, holidayCards[post.date], { graphicNeeded: false });
+    }
+    if (post.date === "2026-12-16") {
+      post.image = "";
+      post.graphicNeeded = true;
+      post.imageNote = "Approved (Cory): use the Pernigotti graphic for this Something sweet story. We have not yet found that file in Drive, so it is not shown here. The earlier Little Debbie sweetness graphic should not be reused.";
+      post.placeholders = [
+        "Approved (Cory): Pernigotti graphic.",
+        "The file still needs to be located and attached."
       ];
     }
   }
@@ -393,7 +428,7 @@ async function init() {
 
   Object.assign(data.posts[0], {published:true,graphicNeeded:false,placeholders:[],title:"The Wharf with no water? · Published",caption:"Final v5 video with embedded narration and captions. Published to Facebook and Instagram Stories on November 27.",imageNote:"Published November 27: Facebook at 1:45 p.m. and Instagram at 1:46 p.m. Eastern. Stories only.",existing:true,existingNote:"Completed. Included for reference; no new approval is needed."});
   data.posts[0].sources = [{label:'Watch the final Wharf video (v5)',url:'https://drive.google.com/file/d/1Q43W8leymZKbnm9j2f5eKH2-g_3hDK4X/view'},{label:'Virginia DHR: Wharf Area Historic District',url:'https://www.dhr.virginia.gov/historic-registers/132-0014/'}];
-  data.intro = 'Hi Rich! Thanksgiving and the Wharf Downtown Fact Friday Story are already posted. Here are the December drafts: 10 feed posts/Reels and 7 Stories. Please review the concepts and captions below, then submit your decisions in the form at the bottom. Final artwork is still needed where noted. If you already have a graphic that fits a day, upload it and name the file with that date, like 2026-12-05.';
+  data.intro = 'Hi Rich! Thanksgiving and the Wharf Downtown Fact Friday Story are already posted. Here are the December drafts: 10 feed posts/Reels and 7 Stories. Please review the concepts and captions below, then submit your decisions in the form at the bottom. Some drafts use a restyled holiday graphic from a prior year. Reused graphic. OK to use unless a newer graphic is supplied. If you already have a graphic that fits a day, upload it and name the file with that date, like 2026-12-05.';
   document.querySelector('.publication-note').textContent = 'Review only. Nothing publishes automatically. Concept approval is separate from final artwork and release approval. December 11 remains a topic to confirm.';
   data.posts = data.posts.filter((post) => post.date.startsWith("2026-12"));
   document.querySelector('button[type="submit"]').textContent = 'Create review summary';
