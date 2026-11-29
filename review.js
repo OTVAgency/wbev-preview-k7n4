@@ -533,6 +533,171 @@ async function init() {
   byId("tab-december").addEventListener("click", () => showTab("december"));
   byId("tab-january").addEventListener("click", () => showTab("january"));
   showTab(location.hash === "#january" ? "january" : "december");
+  installReviewFlow(reviews);
+}
+
+// Guided review: reuse each real card, then submit one native Jotform POST.
+function installReviewFlow(reviews) {
+  byId("feedback").remove();
+  byId("result")?.remove();
+  const oldLink = document.querySelector(".submit-approvals");
+  const start = document.createElement("button");
+  start.type = "button"; start.className = "primary"; start.textContent = "Review posts";
+  oldLink.replaceWith(start);
+  const summaryButton = document.createElement("button");
+  summaryButton.type = "button"; summaryButton.className = "secondary"; summaryButton.textContent = "Finish review";
+  start.after(summaryButton);
+  const dialog = document.createElement("dialog");
+  dialog.className = "client-review"; dialog.setAttribute("aria-label", "Client review");
+  dialog.innerHTML = '<div class="review-dialog-bar"><strong>Client review</strong><button type="button" class="close-review">Close</button></div><p class="review-position" aria-live="polite"></p><div class="review-stage"></div><p class="flow-error" role="alert"></p><div class="review-navigation"><button type="button" class="previous-review">Previous</button><button type="button" class="next-review">Next post</button><button type="button" class="finish-review">Finish review</button></div>';
+  document.body.append(dialog);
+  dialog.addEventListener("change", () => {
+    const count = reviews.filter(r => r.decision()).length;
+    byId("count").textContent = count + " of " + reviews.length + " reviewed";
+    byId("progress").value = count;
+  });
+  const stage = dialog.querySelector(".review-stage");
+  const position = dialog.querySelector(".review-position");
+  const error = dialog.querySelector(".flow-error");
+  const nav = dialog.querySelector(".review-navigation");
+  let active = null, marker = null, queue = [], index = 0, opener = null;
+  function restoreCard() {
+    if (active && marker) {
+      active.card.classList.remove("in-review");
+      marker.replaceWith(active.card);
+    }
+    active = null; marker = null;
+  }
+  function validCurrent() {
+    if (active?.decision() === "Request changes" && !active.notes.value.trim()) {
+      error.textContent = "Tell us what should change before continuing.";
+      active.notes.focus(); return false;
+    }
+    error.textContent = ""; return true;
+  }
+  function openCard(review) {
+    restoreCard(); stage.replaceChildren();
+    active = review; index = queue.indexOf(review);
+    marker = document.createComment("Review card position");
+    review.card.before(marker);
+    review.card.classList.add("in-review"); stage.append(review.card);
+    position.textContent = "Post " + (index + 1) + " of " + queue.length;
+    nav.hidden = false; error.textContent = "";
+    dialog.querySelector(".previous-review").disabled = index === 0;
+    dialog.querySelector(".next-review").textContent = index === queue.length - 1 ? "Review summary" : "Next post";
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  function begin(review, button) {
+    opener = button;
+    const january = review.post.id.startsWith("jan-");
+    queue = reviews.filter(r => r.post.id.startsWith("jan-") === january);
+    openCard(review);
+  }
+  // Each decision stays attached to its original date and caption.
+  for (const review of reviews) {
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "primary review-card-button"; button.textContent = "Review";
+    button.setAttribute("aria-label", "Review " + review.post.date + " " + review.post.title);
+    review.card.querySelector(".post-content").append(button);
+    button.addEventListener("click", () => begin(review, button));
+    review.card.addEventListener("change", () => {
+      button.textContent = review.decision() ? review.decision() + " · Edit review" : "Review";
+    });
+  }
+  function close() { restoreCard(); dialog.close(); opener?.focus(); }
+  dialog.querySelector(".close-review").addEventListener("click", close);
+  dialog.addEventListener("cancel", e => { e.preventDefault(); close(); });
+  dialog.querySelector(".previous-review").addEventListener("click", () => { if (validCurrent()) openCard(queue[index - 1]); });
+  dialog.querySelector(".next-review").addEventListener("click", () => {
+    if (!validCurrent()) return;
+    if (index + 1 < queue.length) openCard(queue[index + 1]); else summary();
+  });
+  dialog.querySelector(".finish-review").addEventListener("click", () => { if (validCurrent()) summary(); });
+  start.addEventListener("click", () => {
+    const january = byId("tab-january").getAttribute("aria-selected") === "true";
+    const month = reviews.filter(r => r.post.id.startsWith("jan-") === january);
+    begin(month.find(r => !r.decision()) || month[0], start);
+  });
+  summaryButton.addEventListener("click", () => { opener = summaryButton; summary(); });
+  function summary() {
+    restoreCard(); stage.replaceChildren(); nav.hidden = true; error.textContent = "";
+    const selected = reviews.filter(r => r.decision());
+    position.textContent = selected.length + " reviewed; " + (reviews.length - selected.length) + " left unreviewed.";
+    const heading = document.createElement("h2"); heading.textContent = "Send your feedback";
+    stage.append(heading);
+    const hint = document.createElement("p");
+    hint.textContent = "Only the decisions listed below will be sent. You can leave the other posts for later. Nothing publishes automatically.";
+    stage.append(hint);
+    const list = document.createElement("ul"); list.className = "feedback-summary";
+    for (const r of selected) {
+      const li = document.createElement("li");
+      const text = document.createElement("span");
+      text.textContent = r.post.date + " · " + r.post.title + ": " + r.decision() + (r.notes.value.trim() ? " | " + r.notes.value.trim() : "");
+      const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "Edit";
+      edit.setAttribute("aria-label", "Edit review for " + r.post.title);
+      edit.addEventListener("click", () => begin(r, summaryButton));
+      li.append(text, edit); list.append(li);
+    }
+    stage.append(list);
+    const nameLabel = document.createElement("label"); nameLabel.textContent = "Your name";
+    const name = document.createElement("input"); name.type = "text"; name.autocomplete = "name"; name.value = byId("name").value;
+    name.addEventListener("input", () => { byId("name").value = name.value; });
+    nameLabel.append(name); stage.append(nameLabel);
+    const noteLabel = document.createElement("label"); noteLabel.textContent = "Anything else? (optional)";
+    const note = document.createElement("textarea"); note.rows = 3; note.value = byId("events").value;
+    note.addEventListener("input", () => { byId("events").value = note.value; });
+    noteLabel.append(note); stage.append(noteLabel);
+    const send = document.createElement("button"); send.type = "button"; send.className = "primary"; send.textContent = "Send feedback";
+    send.disabled = !selected.length;
+    stage.append(send);
+    const receipt = document.createElement("p"); receipt.className = "plan-note";
+    receipt.textContent = "After sending, wait for the submission confirmation. If a connection error appears, use Back to return to your review.";
+    stage.append(receipt);
+    send.addEventListener("click", () => {
+      const pending = reviews.find(r => r.decision() === "Request changes" && !r.notes.value.trim());
+      if (pending) { begin(pending, summaryButton); error.textContent = "Tell us what should change before sending."; pending.notes.focus(); return; }
+      if (!name.value.trim()) { error.textContent = "Please add your name so we know who reviewed these posts."; name.focus(); return; }
+      // Native navigation shows the service's real receipt or validation error.
+      // No opaque fetch, hidden iframe, or unverified success message.
+      const payload = document.createElement("form");
+      payload.method = "POST"; payload.action = "https://submit.jotform.com/submit/263308298774066";
+      for (const [key, value] of Object.entries(reviewSubmissionFields(reviews, name.value, note.value))) {
+        const input = document.createElement("input"); input.type = "hidden"; input.name = key; input.value = value; payload.append(input);
+      }
+      document.body.append(payload); payload.submit();
+    });
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  document.querySelectorAll("#january-drafts > .details p").forEach(p => {
+    if (p.textContent.includes("General Feedback")) p.textContent = "Click Review on any post, work through the drafts, and send your feedback once at the end. Final graphics and historical research remain pending.";
+  });
+  byId("plan-note").textContent = "Review each concept and caption, then send feedback once. Final artwork and publishing approval remain separate.";
+  decemberIntro = decemberIntro.replace("then submit your decisions in the form at the bottom", "then click Review to record your decisions and send feedback once");
+  if (byId("tab-december").getAttribute("aria-selected") === "true") byId("intro").textContent = decemberIntro;
+}
+
+function reviewSubmissionFields(reviews, reviewer, extra) {
+  const fields = {formID: "263308298774066"};
+  const names = reviewer.trim().split(/\s+/);
+  fields["q3_q3_fullname1[first]"] = names.shift() || "";
+  fields["q3_q3_fullname1[last]"] = names.join(" ");
+  const lines = [];
+  for (const r of reviews) {
+    if (!r.decision()) continue;
+    const note = r.notes.value.trim();
+    lines.push(r.post.date + " | " + r.post.id + " | " + r.post.title + " | " + r.decision() + (note ? "\nNotes: " + note : ""));
+    const mapping = r.post.id === "cm-2026-12-23-gift-card" ? null : (jotformFields[r.post.id] || jotformFields[r.post.date]);
+    if (mapping) {
+      // Public form input names contain an ID prefix in addition to uniqueName.
+      const fieldName = key => key.match(/^q\d+_/)[0] + key;
+      fields[fieldName(mapping.decision)] = r.decision();
+      if (note) fields[fieldName(mapping.notes)] = note;
+    }
+  }
+  fields.q85_q85_textarea83 = "Client review\n" + lines.join("\n\n") + (extra.trim() ? "\n\nAdditional feedback: " + extra.trim() : "");
+  return fields;
 }
 
 init().catch(() => {
@@ -541,6 +706,7 @@ init().catch(() => {
   message.textContent = "The drafts could not load. Open this page on a static server and refresh.";
   message.hidden = false;
 });
+
 
 
 
