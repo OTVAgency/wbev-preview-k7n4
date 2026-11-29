@@ -62,6 +62,70 @@ function renderJanuary(plan) {
 }
 
 
+
+const jotformUrl = "https://form.jotform.com/263308298774066";
+const jotformFields = {
+  "2026-12-02": { decision: "q15_q15_radio13", notes: "q16_q16_textarea14" },
+  "2026-12-04": { decision: "q19_q19_radio17", notes: "q20_q20_textarea18" },
+  "2026-12-05": { decision: "q23_q23_radio21", notes: "q24_q24_textarea22" },
+  "2026-12-07": { decision: "q27_q27_radio25", notes: "q28_q28_textarea26" },
+  "2026-12-09": { decision: "q31_q31_radio29", notes: "q32_q32_textarea30" },
+  "2026-12-10": { decision: "q35_q35_radio33", notes: "q36_q36_textarea34" },
+  "2026-12-11": { decision: "q39_q39_radio37", notes: "q40_q40_textarea38" },
+  "2026-12-14": { decision: "q43_q43_radio41", notes: "q44_q44_textarea42" },
+  "2026-12-16": { decision: "q47_q47_radio45", notes: "q48_q48_textarea46" },
+  "2026-12-18": { decision: "q51_q51_radio49", notes: "q52_q52_textarea50" },
+  "2026-12-21": { decision: "q55_q55_radio53", notes: "q56_q56_textarea54" },
+  "2026-12-23": { decision: "q59_q59_radio57", notes: "q60_q60_textarea58" },
+  "2026-12-24": { decision: "q63_q63_radio61", notes: "q64_q64_textarea62" },
+  "2026-12-25": { decision: "q67_q67_radio65", notes: "q68_q68_textarea66" },
+  "2026-12-28": { decision: "q71_q71_radio69", notes: "q72_q72_textarea70" },
+  "2026-12-30": { decision: "q75_q75_radio73", notes: "q76_q76_textarea74" },
+  "2026-12-31": { decision: "q79_q79_radio77", notes: "q80_q80_textarea78" }
+};
+
+function jotformPrefillUrl(reviews) {
+  const params = new URLSearchParams();
+  const summary = [];
+  for (const review of reviews) {
+    const choice = review.decision();
+    if (!choice) continue;
+    const fields = jotformFields[review.post.date];
+    const note = review.notes.value.trim();
+    const line = review.post.date + " " + review.post.id + " " + review.post.title + ": " + choice + (note ? " (" + note + ")" : "");
+    summary.push(line);
+    if (!fields) continue;
+    params.set(fields.decision, choice);
+    if (note) params.set(fields.notes, note);
+  }
+  const events = byId("events")?.value.trim();
+  const general = [summary.length ? "From the review page:\n" + summary.join("\n") : "", events ? "Upcoming downtown events: " + events : ""]
+    .filter(Boolean)
+    .join("\n\n");
+  if (general) params.set("q85_q85_textarea83", general);
+  const name = byId("name")?.value.trim();
+  if (name) {
+    const parts = name.split(/\s+/);
+    params.set("q3_q3_fullname1[first]", parts[0]);
+    if (parts.length > 1) params.set("q3_q3_fullname1[last]", parts.slice(1).join(" "));
+  }
+  const contact = byId("contact")?.value.trim();
+  if (contact && contact.includes("@")) params.set("q4_q4_email2", contact);
+  const query = params.toString();
+  return query ? jotformUrl + "?" + query : jotformUrl;
+}
+
+function applyJotformPrefill(reviews, reloadFrame) {
+  const url = jotformPrefillUrl(reviews);
+  const link = byId("jotform-external");
+  if (link) link.href = url;
+  if (reloadFrame) {
+    const frame = byId("jotform-embed");
+    if (frame) frame.src = url;
+  }
+  return url;
+}
+
 function renderPost(post) {
   const card = byId("post-template").content.firstElementChild.cloneNode(true);
   card.id = post.id;
@@ -176,9 +240,15 @@ function renderPost(post) {
     post, card, radios, error, notes, graphic,
     decision: () => radios.find((radio) => radio.checked)?.value
   };
+  const notesWrap = card.querySelector(".notes-label");
+  function syncNotes() {
+    const needsNotes = review.decision() === "Request changes";
+    notes.required = needsNotes;
+    notesLabel.textContent = needsNotes ? "What should change?" : "Notes (optional)";
+    if (notesWrap) notesWrap.hidden = !needsNotes;
+  }
   choices.addEventListener("change", () => {
-    notes.required = review.decision() === "Request changes";
-    notesLabel.textContent = notes.required ? "What should change? (required)" : "Notes (optional)";
+    syncNotes();
     clearError(review);
   });
   notes.addEventListener("input", () => {
@@ -296,9 +366,18 @@ async function init() {
       post.imageNote = revisionNotes[post.date];
       post.placeholders = [revisionNotes[post.date]];
     }
-    if (["2026-12-04","2026-12-09","2026-12-16"].includes(post.date)) {
+    if (["2026-12-09","2026-12-16"].includes(post.date)) {
       post.image = "";
       post.graphicNeeded = true;
+    }
+    if (post.date === "2026-12-04") {
+      post.image = "assets/nov-14-branding-r4.jpg";
+      post.graphicNeeded = false;
+      post.imageNote = "Existing branded graphic: November 20 - Hotel 24 South - branding R4. Finished Reel still needed. Photo permission for the source still pending.";
+      post.placeholders = [
+        "Finished Reel still needed.",
+        "Please confirm we may use the Hotel 24 South photo."
+      ];
     }
   }
   const openSign = data.posts.find(post => post.date === "2026-12-02");
@@ -344,13 +423,38 @@ async function init() {
     progress.value = total;
     byId("count").textContent = total + " of " + reviews.length + " reviewed";
   }
+  function sendToJotform(event) {
+    if (event) event.preventDefault();
+    const pending = reviews.find((review) => review.decision() === "Request changes" && !review.notes.value.trim());
+    if (pending) {
+      clearError(pending);
+      pending.error.hidden = false;
+      pending.error.textContent = "Add a short note describing the changes for this draft.";
+      pending.notes.setAttribute("aria-invalid", "true");
+      showTab("december");
+      pending.notes.focus();
+      return;
+    }
+    applyJotformPrefill(reviews, true);
+    showTab("december");
+    const target = byId("feedback");
+    if (target) target.scrollIntoView({ block: "start" });
+  }
   posts.addEventListener("change", (event) => {
-    if (event.target.type === "radio") updateCount();
+    if (event.target.type === "radio") {
+      updateCount();
+      applyJotformPrefill(reviews, false);
+    }
+  });
+  posts.addEventListener("input", (event) => {
+    if (event.target.classList.contains("notes")) applyJotformPrefill(reviews, false);
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (validate(reviews)) showSummary(makeSummary(reviews), data.submitEmail);
+    sendToJotform(event);
   });
+  const submitLink = document.querySelector(".submit-approvals");
+  if (submitLink) submitLink.addEventListener("click", sendToJotform);
   updateCount();
   form.hidden = false;
   byId("tab-december").addEventListener("click", () => showTab("december"));

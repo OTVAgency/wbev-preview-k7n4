@@ -174,7 +174,9 @@ textarea { resize: vertical; }
 }
 
 .progress-row { flex-wrap: wrap; }
-.progress-row.january-view .submit-approvals { display: none; }
+.progress-row.january-view .submit-approvals,
+.progress-row.january-view #count,
+.progress-row.january-view #progress { display: none; }
 
 .day-upload { margin-top: 16px; }
 .day-upload-link { color: var(--walnut); }
@@ -205,4 +207,8 @@ body.january-view .publication-note { display: none; }
 
 @media (max-width: 699px) {
   .submit-approvals { width: auto; flex: 1 1 auto; }
+  .post, #feedback { scroll-margin-top: 130px; }
 }
+
+.notes-label[hidden] { display: none; }
+#feedback { scroll-margin-top: 80px; }
