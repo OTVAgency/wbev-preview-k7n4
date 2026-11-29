@@ -91,7 +91,7 @@ function jotformPrefillUrl(reviews) {
   for (const review of reviews) {
     const choice = review.decision();
     if (!choice) continue;
-    const fields = jotformFields[review.post.id] || jotformFields[review.post.date];
+    const fields = review.post.id === "cm-2026-12-23-gift-card" ? undefined : (jotformFields[review.post.id] || jotformFields[review.post.date]);
     const note = review.notes.value.trim();
     const line = review.post.date + " " + review.post.id + " " + review.post.title + ": " + choice + (note ? " (" + note + ")" : "");
     summary.push(line);
@@ -358,7 +358,7 @@ async function init() {
   "2026-12-11": "Choose a different downtown fact from the existing fact list, then verify the fact and select its visual. Topic and final caption pending.",
   "2026-12-14": "Rich to select and photograph two in-stock products, one sweet and one salty.",
   "2026-12-18": "New graphic requested using a warm store interior or window photograph.",
-  "2026-12-21": "Gift-card graphic proposed for this slot instead of the shopping-fuel comparison. Confirm the existing graphic and final caption.",
+  "2026-12-21": "Keep Monday This or That. Confirm two in-stock products; gift-card idea moves to Wednesday, December 23.",
   "2026-12-23": "Please provide exact holiday hours so the holiday-hours graphic can be created.",
   "2026-12-24": "Photo requested: decorated store interior, existing decorations, or decorations on the white table with the downtown backdrop.",
   "2026-12-25": "Simple Merry Christmas greeting graphic needed. Fact Friday pauses for Christmas.",
@@ -446,8 +446,11 @@ async function init() {
 
   Object.assign(data.posts[0], {published:true,graphicNeeded:false,placeholders:[],title:"The Wharf with no water? · Published",caption:"Final v5 video with embedded narration and captions. Published to Facebook and Instagram Stories on November 27.",imageNote:"Published November 27: Facebook at 1:45 p.m. and Instagram at 1:46 p.m. Eastern. Stories only.",existing:true,existingNote:"Completed. Included for reference; no new approval is needed."});
   data.posts[0].sources = [{label:'Watch the final Wharf video (v5)',url:'https://drive.google.com/file/d/1Q43W8leymZKbnm9j2f5eKH2-g_3hDK4X/view'},{label:'Virginia DHR: Wharf Area Historic District',url:'https://www.dhr.virginia.gov/historic-registers/132-0014/'}];
-  data.intro = 'Hi Rich! Thanksgiving and the Wharf Downtown Fact Friday Story are already posted. Here are the drafts for November 30 and December: 11 feed posts/Reels and 8 Stories. Please review the concepts and captions below, then submit your decisions in the form at the bottom. Some drafts use a restyled holiday graphic from a prior year. Reused graphic. OK to use unless a newer graphic is supplied. If you already have a graphic that fits a day, upload it and name the file with that date, like 2026-12-05.';
+  data.intro = 'Hi Rich! Thanksgiving and the Wharf Downtown Fact Friday Story are already posted. Here are the drafts for November 30 and December: 12 feed posts/Reels and 8 Stories. Please review the concepts and captions below, then submit your decisions in the form at the bottom. Some drafts use a restyled holiday graphic from a prior year. Reused graphic. OK to use unless a newer graphic is supplied. If you already have a graphic that fits a day, upload it and name the file with that date, like 2026-12-05.';
   document.querySelector('.publication-note').textContent = 'Review only. Nothing publishes automatically. Concept approval is separate from final artwork and release approval. December 11 remains a topic to confirm.';
+  // Distinct gift-card ID prevents feedback from mapping to the holiday-hours Story.
+  data.posts.push({"id":"cm-2026-12-23-gift-card","date":"2026-12-23","dateLabel":"Wednesday, December 23","title":"A last-minute Christmas gift","type":"Post","series":"Christmas gift idea","caption":"Still looking for a little something for someone on your list?\n\nA Collins Market gift card lets them choose their own favorites. A thoughtful local gift, just in time for Christmas.","platform":"Facebook + Instagram","image":"","imageNote":"Use the existing Collins Market gift-card graphic after confirming it is current. Gift cards, purchase details and final artwork still need confirmation.","placeholders":["Cory's date/concept direction: December 23. Final artwork and caption require review; nothing scheduled.","Gift-card feedback goes in the form's General Feedback, labeled Dec 23 gift card. The separate Dec 23 decision is for the holiday-hours Story."],"graphicNeeded":true,"existing":false});
+  data.posts.sort((a,b) => a.date.localeCompare(b.date));
   data.posts = data.posts.filter((post) => post.date === "2026-11-30" || post.date.startsWith("2026-12"));
   document.querySelector('button[type="submit"]').textContent = 'Create review summary';
   const overview = document.createElement('section');
@@ -455,7 +458,7 @@ async function init() {
   const heading = document.createElement('h2');
   heading.textContent = 'The December direction';
   const detail = document.createElement('p');
-  detail.textContent = 'Warm store photography, downtown history and product comparisons. Hotel 24 South is December 4. Please confirm products for December 14 and 28, the gift-card option for December 21, holiday hours, and requested store photos. Blackfriars has already been covered. The Pet Grand Marshal and Wilson birthday concepts are removed.';
+  detail.textContent = 'Warm store photography, downtown history and product comparisons. Hotel 24 South is December 4. Please confirm products for December 14 and 28, the gift-card post for December 23, holiday hours, and requested store photos. Blackfriars has already been covered. The Pet Grand Marshal and Wilson birthday concepts are removed.';
   overview.append(heading,detail);
   byId('posts').before(overview);
   decemberIntro = data.intro;
@@ -521,5 +524,6 @@ init().catch(() => {
   message.textContent = "The drafts could not load. Open this page on a static server and refresh.";
   message.hidden = false;
 });
+
 
 
