@@ -66,23 +66,23 @@ function renderJanuary(plan) {
 
 const jotformUrl = "https://form.jotform.com/263308298774066";
 const jotformFields = {
-  "2026-12-02": { decision: "q15_q15_radio13", notes: "q16_q16_textarea14" },
-  "2026-12-04": { decision: "q19_q19_radio17", notes: "q20_q20_textarea18" },
-  "2026-12-05": { decision: "q23_q23_radio21", notes: "q24_q24_textarea22" },
-  "2026-12-07": { decision: "q27_q27_radio25", notes: "q28_q28_textarea26" },
-  "2026-12-09": { decision: "q31_q31_radio29", notes: "q32_q32_textarea30" },
-  "2026-12-10": { decision: "q35_q35_radio33", notes: "q36_q36_textarea34" },
-  "2026-12-11": { decision: "q39_q39_radio37", notes: "q40_q40_textarea38" },
-  "2026-12-14": { decision: "q43_q43_radio41", notes: "q44_q44_textarea42" },
-  "2026-12-16": { decision: "q47_q47_radio45", notes: "q48_q48_textarea46" },
-  "2026-12-18": { decision: "q51_q51_radio49", notes: "q52_q52_textarea50" },
-  "2026-12-21": { decision: "q55_q55_radio53", notes: "q56_q56_textarea54" },
-  "2026-12-23": { decision: "q59_q59_radio57", notes: "q60_q60_textarea58" },
-  "2026-12-24": { decision: "q63_q63_radio61", notes: "q64_q64_textarea62" },
-  "2026-12-25": { decision: "q67_q67_radio65", notes: "q68_q68_textarea66" },
-  "2026-12-28": { decision: "q71_q71_radio69", notes: "q72_q72_textarea70" },
-  "2026-12-30": { decision: "q75_q75_radio73", notes: "q76_q76_textarea74" },
-  "2026-12-31": { decision: "q79_q79_radio77", notes: "q80_q80_textarea78" }
+  "2026-12-02": { decision: "q15_radio13", notes: "q16_textarea14" },
+  "2026-12-04": { decision: "q19_radio17", notes: "q20_textarea18" },
+  "2026-12-05": { decision: "q23_radio21", notes: "q24_textarea22" },
+  "2026-12-07": { decision: "q27_radio25", notes: "q28_textarea26" },
+  "2026-12-09": { decision: "q31_radio29", notes: "q32_textarea30" },
+  "2026-12-10": { decision: "q35_radio33", notes: "q36_textarea34" },
+  "2026-12-11": { decision: "q39_radio37", notes: "q40_textarea38" },
+  "2026-12-14": { decision: "q43_radio41", notes: "q44_textarea42" },
+  "2026-12-16": { decision: "q47_radio45", notes: "q48_textarea46" },
+  "2026-12-18": { decision: "q51_radio49", notes: "q52_textarea50" },
+  "2026-12-21": { decision: "q55_radio53", notes: "q56_textarea54" },
+  "2026-12-23": { decision: "q59_radio57", notes: "q60_textarea58" },
+  "2026-12-24": { decision: "q63_radio61", notes: "q64_textarea62" },
+  "2026-12-25": { decision: "q67_radio65", notes: "q68_textarea66" },
+  "2026-12-28": { decision: "q71_radio69", notes: "q72_textarea70" },
+  "2026-12-30": { decision: "q75_radio73", notes: "q76_textarea74" },
+  "2026-12-31": { decision: "q79_radio77", notes: "q80_textarea78" }
 };
 
 function jotformPrefillUrl(reviews) {
@@ -103,15 +103,15 @@ function jotformPrefillUrl(reviews) {
   const general = [summary.length ? "From the review page:\n" + summary.join("\n") : "", events ? "Upcoming downtown events: " + events : ""]
     .filter(Boolean)
     .join("\n\n");
-  if (general) params.set("q85_q85_textarea83", general);
+  if (general) params.set("q85_textarea83", general);
   const name = byId("name")?.value.trim();
   if (name) {
     const parts = name.split(/\s+/);
-    params.set("q3_q3_fullname1[first]", parts[0]);
-    if (parts.length > 1) params.set("q3_q3_fullname1[last]", parts.slice(1).join(" "));
+    params.set("q3_fullname1[first]", parts[0]);
+    if (parts.length > 1) params.set("q3_fullname1[last]", parts.slice(1).join(" "));
   }
   const contact = byId("contact")?.value.trim();
-  if (contact && contact.includes("@")) params.set("q4_q4_email2", contact);
+  if (contact && contact.includes("@")) params.set("q4_email2", contact);
   const query = params.toString();
   return query ? jotformUrl + "?" + query : jotformUrl;
 }
