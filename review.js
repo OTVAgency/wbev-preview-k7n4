@@ -42,7 +42,7 @@ function showTab(name) {
 
 function renderJanuary(plan) {
   // January v1 is owner planning only; December feedback mappings stay unchanged.
-  plan = {"title":"January 2027 draft","lead":"Warm store moments, Monday product comparisons and two downtown history features. This is a proposed cadence for review.","needFromYou":["Three distinct pairs of currently stocked products.","Fresh interior, exterior, window and team photos, with permission for identifiable people.","January hours or closures and any verified events you want included."],"rhythm":["Review the dated concepts and captions below with Cory.","Select authentic media and complete stock, history and permissions checks.","Review final artwork before separately approving any scheduling or publishing."],"januaryNote":"Draft v1 • November 29, 2026. January feedback is not yet wired to the client form. No release approval recorded."};
+  plan = {"title":"January 2027 draft","lead":"Warm store moments, Monday product comparisons and two downtown history features. This is a proposed cadence for review.","needFromYou":["Three distinct pairs of currently stocked products.","Fresh interior, exterior, window and team photos, with permission for identifiable people.","January hours or closures and any verified events you want included."],"rhythm":["Review the dated concepts and captions below with Cory.","Select authentic media and complete stock, history and permissions checks.","Review final artwork before separately approving any scheduling or publishing."],"januaryNote":"Draft v1 • November 29, 2026. Use the same decision controls on every draft. January decisions and notes are included in General Feedback when you submit the review form. No release approval recorded."};
   byId("plan-heading").textContent = plan.title;
   byId("plan-lead").textContent = plan.lead;
   const need = byId("plan-need");
@@ -211,6 +211,11 @@ function renderPost(post) {
     card.querySelector(".graphic-label").remove();
     return { post, card };
   }
+  return bindReviewControls(post, card);
+}
+
+// One decision/notes template shared by every month.
+function bindReviewControls(post, card) {
   const choices = card.querySelector(".choices");
   const error = card.querySelector(".error");
   error.id = post.id + "-error";
@@ -471,6 +476,18 @@ async function init() {
     posts.append(review.card);
   }
 
+  // Keep the existing January copy and add the same controls used in December.
+  for (const card of byId("january-drafts").querySelectorAll("article.post")) {
+    const template = byId("post-template").content;
+    for (const selector of ["fieldset", ".error", ".notes-label", ".graphic-label"]) {
+      card.querySelector(".post-content").append(template.querySelector(selector).cloneNode(true));
+    }
+    const post = { id: card.id, date: card.querySelector("time").dateTime,
+      title: card.querySelector("h3").textContent };
+    reviews.push(bindReviewControls(post, card));
+  }
+  // One shared submission section stays available from either month.
+  byId("panel-january").after(byId("feedback"));
   const form = byId("review");
   const progress = byId("progress");
   progress.max = reviews.length;
@@ -487,22 +504,21 @@ async function init() {
       pending.error.hidden = false;
       pending.error.textContent = "Add a short note describing the changes for this draft.";
       pending.notes.setAttribute("aria-invalid", "true");
-      showTab("december");
+      showTab(pending.post.id.startsWith("jan-") ? "january" : "december");
       pending.notes.focus();
       return;
     }
     applyJotformPrefill(reviews, true);
-    showTab("december");
     const target = byId("feedback");
     if (target) target.scrollIntoView({ block: "start" });
   }
-  posts.addEventListener("change", (event) => {
+  document.querySelector("main").addEventListener("change", (event) => {
     if (event.target.type === "radio") {
       updateCount();
       applyJotformPrefill(reviews, false);
     }
   });
-  posts.addEventListener("input", (event) => {
+  document.querySelector("main").addEventListener("input", (event) => {
     if (event.target.classList.contains("notes")) applyJotformPrefill(reviews, false);
   });
   form.addEventListener("submit", (event) => {
@@ -524,6 +540,7 @@ init().catch(() => {
   message.textContent = "The drafts could not load. Open this page on a static server and refresh.";
   message.hidden = false;
 });
+
 
 
 
