@@ -159,7 +159,7 @@ function renderPost(post) {
     video.playsInline = true;
     video.preload = "metadata";
     video.src = post.video;
-    video.poster = "open-sign-story-v2-poster.jpg";
+    video.poster = post.poster || "open-sign-story-v2-poster.jpg";
     video.setAttribute("aria-label", post.title + " video preview");
     video.style.cssText = "display:block;width:100%;max-height:640px;object-fit:contain;background:#181411";
     image.replaceWith(video);
@@ -421,13 +421,12 @@ async function init() {
       post.placeholders = ["Approved (Cory)."];
     }
     if (post.id === "cm-2026-11-30-story") {
-      post.image = "assets/parade-graphic-2024.jpg";
+      post.image = "";
+      post.video = "Collins-Market-Parade-Story-v1.mp4";
+      post.poster = "parade-story-v1-poster.jpg";
       post.graphicNeeded = false;
-      post.imageNote = "Morning Story draft for review. Existing Collins parade graphic (2024-12-02_Parade-Graphic.png). No date appears on the artwork. This is a square graphic; a Story-format version was not found.";
-      post.placeholders = [
-        "Morning Story draft for review.",
-        "Existing parade graphic has no date on the artwork, but it is square rather than Story format."
-      ];
+      post.imageNote = "Ready for review";
+      post.placeholders = [];
     }
     if (post.id === "cm-2026-11-30-post") {
       post.image = "assets/nov-20-review-r5.jpg";
@@ -476,7 +475,7 @@ async function init() {
     // Keep production instructions out of the client review cards.
     const clientNotes = {
   "cm-2026-11-30-story": [
-    "Okay to repurpose old graphics",
+    "Ready for review",
     []
   ],
   "cm-2026-11-30-post": [
