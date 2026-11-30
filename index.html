@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="styles.css">
   <script src="review.js?v=20261129-client-clean-v1" defer></script>
 <style>
+.month-picker-label {font-weight:700;white-space:nowrap;color:#302820;margin-right:4px}
+
 #review > .details, #posts .graphic-label, #result {display:none!important}
 #feedback iframe {width:100%;height:900px;border:0;background:white}
 .progress-row.january-view .submit-approvals {display:inline-flex}
@@ -43,7 +45,8 @@
   </header>
   <div class="review-bar">
     <div class="wrap progress-row">
-      <div class="tabs" role="tablist" aria-label="Review months">
+      <span class="month-picker-label" id="month-picker-label">Choose month</span>
+      <div class="tabs" role="tablist" aria-labelledby="month-picker-label">
         <button type="button" role="tab" id="tab-december" aria-controls="panel-december" aria-selected="true">Nov 30 and December</button>
         <button type="button" role="tab" id="tab-january" aria-controls="panel-january" aria-selected="false">January</button>
       </div>
