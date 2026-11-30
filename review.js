@@ -42,7 +42,7 @@ function showTab(name) {
 
 function renderJanuary(plan) {
   // January v1 is owner planning only; December feedback mappings stay unchanged.
-  plan = {"title":"January 2027 draft","lead":"Warm store moments, Monday product comparisons and two downtown history features. This is a proposed cadence for review.","needFromYou":["Three distinct pairs of currently stocked products.","Fresh interior, exterior, window and team photos, with permission for identifiable people.","January hours or closures and any verified events you want included."],"rhythm":["Review the dated concepts and captions below with Cory.","Select authentic media and complete stock, history and permissions checks.","Review final artwork before separately approving any scheduling or publishing."],"januaryNote":"Draft v1 • November 29, 2026. Use the same decision controls on every draft. January decisions and notes are included in General Feedback when you submit the review form. No release approval recorded."};
+  plan = {"title":"January 2027 draft","lead":"Warm store moments, Monday product comparisons and two downtown history features. This is a proposed cadence for review.","needFromYou":["Three distinct pairs of currently stocked products.","Fresh interior, exterior, window and team photos, with permission for identifiable people.","January hours or closures and any verified events you want included."],"rhythm":["Review the dated concepts and captions below with Cory.","Upload new photos or graphics for the dates that need them.","Review the finished graphics before posts are scheduled."],"januaryNote":"Draft v1 • November 29, 2026. Use the same decision controls on every draft. January decisions and notes are included in General Feedback when you submit the review form. No release approval recorded."};
   byId("plan-heading").textContent = plan.title;
   byId("plan-lead").textContent = plan.lead;
   const need = byId("plan-need");
@@ -170,7 +170,7 @@ function renderPost(post) {
     image.src = post.image;
     description.textContent = post.imageNote.replace(/^Graphic needed\.\s*/, "");
   } else {
-    showMissingImage("Graphic needed", post.imageNote.replace(/^Graphic needed\.\s*/, ""));
+    showMissingImage(post.previewLabel || "Needs graphic", "");
   }
 
   card.querySelector(".caption").textContent = post.caption;
@@ -446,7 +446,7 @@ async function init() {
     image:"",
     video:"Collins-Market-Open-Sign-Story-v2-Final.mp4",
     graphicNeeded:false,
-    imageNote:"Final v2 preview: 10 seconds, soft soul music, picture first and logo entrance at 2.5 seconds. Tap play and turn sound on.",
+    imageNote:"Tap play and turn sound on.",
     placeholders:["Reusable Story. Confirm the store is open when it runs."],
     sources:[{label:"Open or download the Story video",url:"Collins-Market-Open-Sign-Story-v2-Final.mp4"}]
   });
@@ -454,7 +454,7 @@ async function init() {
   Object.assign(data.posts[0], {published:true,graphicNeeded:false,placeholders:[],title:"The Wharf with no water? · Published",caption:"Final v5 video with embedded narration and captions. Published to Facebook and Instagram Stories on November 27.",imageNote:"Published November 27: Facebook at 1:45 p.m. and Instagram at 1:46 p.m. Eastern. Stories only.",existing:true,existingNote:"Completed. Included for reference; no new approval is needed."});
   data.posts[0].sources = [{label:'Watch the final Wharf video (v5)',url:'https://drive.google.com/file/d/1Q43W8leymZKbnm9j2f5eKH2-g_3hDK4X/view'},{label:'Virginia DHR: Wharf Area Historic District',url:'https://www.dhr.virginia.gov/historic-registers/132-0014/'}];
   data.intro = "Hi Rich! Let’s finalize December’s content and get a head start on January. Review the proposed posts, share any changes, and upload graphics you’d like us to use. When you’re finished, send your feedback so we can get everything ready.";
-  document.querySelector('.publication-note').textContent = 'Review only. Nothing publishes automatically. Concept approval is separate from final artwork and release approval. December 11 remains a topic to confirm.';
+  document.querySelector('.publication-note').textContent = 'Review the drafts and share your feedback. Nothing publishes automatically.';
   // Distinct gift-card ID prevents feedback from mapping to the holiday-hours Story.
   data.posts.push({"id":"cm-2026-12-23-gift-card","date":"2026-12-23","dateLabel":"Wednesday, December 23","title":"A last-minute Christmas gift","type":"Post","series":"Christmas gift idea","caption":"Still looking for a little something for someone on your list?\n\nA Collins Market gift card lets them choose their own favorites. A thoughtful local gift, just in time for Christmas.","platform":"Facebook + Instagram","image":"","imageNote":"Use the existing Collins Market gift-card graphic after confirming it is current. Gift cards, purchase details and final artwork still need confirmation.","placeholders":["Cory's date/concept direction: December 23. Final artwork and caption require review; nothing scheduled.","Gift-card feedback goes in the form's General Feedback, labeled Dec 23 gift card. The separate Dec 23 decision is for the holiday-hours Story."],"graphicNeeded":true,"existing":false});
   data.posts.sort((a,b) => a.date.localeCompare(b.date));
@@ -465,7 +465,7 @@ async function init() {
   const heading = document.createElement('h2');
   heading.textContent = 'The December direction';
   const detail = document.createElement('p');
-  detail.textContent = 'Warm store photography, downtown history and product comparisons. Hotel 24 South is December 4. Please confirm products for December 14 and 28, the gift-card post for December 23, holiday hours, and requested store photos. Blackfriars has already been covered. The Pet Grand Marshal and Wilson birthday concepts are removed.';
+  detail.textContent = 'Warm store photography, downtown history and product comparisons. Please review the captions and upload new photos for the dates marked Needs new graphic.';
   overview.append(heading,detail);
   byId('posts').before(overview);
   decemberIntro = data.intro;
@@ -473,6 +473,117 @@ async function init() {
   const posts = byId("posts");
   const reviews = [];
   for (const post of data.posts) {
+    // Keep production instructions out of the client review cards.
+    const clientNotes = {
+  "cm-2026-11-30-story": [
+    "Okay to repurpose old graphics",
+    []
+  ],
+  "cm-2026-11-30-post": [
+    "Okay to repurpose old graphics",
+    []
+  ],
+  "cm-2026-12-02": [
+    "Ready for review",
+    []
+  ],
+  "cm-2026-12-04": [
+    "Reel in progress",
+    [
+      "Please confirm we may use the Hotel 24 South photo."
+    ]
+  ],
+  "cm-2026-12-05": [
+    "Okay to repurpose old graphics",
+    []
+  ],
+  "cm-2026-12-07": [
+    "Okay to repurpose old graphics",
+    [
+      "Please confirm both flavors are in stock."
+    ]
+  ],
+  "cm-2026-12-09": [
+    "Needs new graphic",
+    [
+      "Please take and upload new photos of the coffee or beverage area."
+    ]
+  ],
+  "cm-2026-12-10": [
+    "Needs new graphic",
+    [
+      "Please take and upload new behind-the-counter photos."
+    ]
+  ],
+  "cm-2026-12-11": [
+    "Needs new graphic",
+    []
+  ],
+  "cm-2026-12-14": [
+    "Needs new graphic",
+    [
+      "Please take and upload new photos of two in-stock products: one sweet and one salty."
+    ]
+  ],
+  "cm-2026-12-16": [
+    "Ready for review",
+    []
+  ],
+  "cm-2026-12-18": [
+    "Needs new graphic",
+    [
+      "Please take and upload new photos of the store interior or window."
+    ]
+  ],
+  "cm-2026-12-21": [
+    "Needs new graphic",
+    [
+      "Please take and upload new photos of two in-stock snacks or drinks."
+    ]
+  ],
+  "cm-2026-12-23": [
+    "Needs graphic",
+    [
+      "Please confirm your holiday hours."
+    ]
+  ],
+  "cm-2026-12-23-gift-card": [
+    "Needs graphic",
+    []
+  ],
+  "cm-2026-12-24": [
+    "Needs new graphic",
+    [
+      "Please take and upload new photos of the decorated store interior or window."
+    ]
+  ],
+  "cm-2026-12-25": [
+    "Needs graphic",
+    []
+  ],
+  "cm-2026-12-28": [
+    "Needs new graphic",
+    [
+      "Please take and upload new photos of two in-stock products."
+    ]
+  ],
+  "cm-2026-12-30": [
+    "Needs new graphic",
+    [
+      "Please take and upload a new store photo."
+    ]
+  ],
+  "cm-2026-12-31": [
+    "Needs new graphic",
+    [
+      "Please take and upload a new store photo for the year-end thank-you."
+    ]
+  ]
+};
+    const [label, requests] = clientNotes[post.id] || ["Needs graphic", []];
+    post.imageNote = label;
+    post.placeholders = requests;
+    post.previewLabel = label;
     const review = renderPost(post);
     if (!post.published) reviews.push(review);
     posts.append(review.card);
@@ -672,7 +783,7 @@ function installReviewFlow(reviews) {
     dialog.scrollTop = 0;
   }
   document.querySelectorAll("#january-drafts > .details p").forEach(p => {
-    if (p.textContent.includes("General Feedback")) p.textContent = "Click Review on any post, work through the drafts, and send your feedback once at the end. Final graphics and historical research remain pending.";
+    if (p.textContent.includes("General Feedback")) p.textContent = "Click Review on any post, work through the drafts, and send your feedback once at the end. Upload photos or graphics where requested.";
   });
   byId("plan-note").textContent = "Review each concept and caption, then send feedback once. Final artwork and publishing approval remain separate.";
   decemberIntro = decemberIntro.replace("then submit your decisions in the form at the bottom", "then click Review to record your decisions and send feedback once");
