@@ -389,7 +389,7 @@ async function init() {
     const reused = "Reused graphic. OK to use unless a newer graphic is supplied.";
     const holidayCards = {
       "2026-12-09": {
-        image: "assets/holiday/c8-hot-drinks-feed.jpg",
+        image: "coffee-downtown-v1.png",
         imageNote: reused,
         placeholders: [reused]
       },
@@ -502,12 +502,7 @@ async function init() {
       "Please confirm both flavors are in stock."
     ]
   ],
-  "cm-2026-12-09": [
-    "Needs new graphic",
-    [
-      "Please take and upload new photos of the coffee or beverage area."
-    ]
-  ],
+  "cm-2026-12-09": ["Ready for review", []],
   "cm-2026-12-10": [
     "Needs new graphic",
     [
