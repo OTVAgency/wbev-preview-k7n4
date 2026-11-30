@@ -413,7 +413,8 @@ async function init() {
       Object.assign(post, holidayCards[post.date], { graphicNeeded: false });
     }
     if (post.date === "2026-12-16") {
-      post.image = "assets/pernigotti.jpg";
+      post.image = "something-sweet-branded-v2.png";
+      post.type = "Post";
       post.graphicNeeded = false;
       post.caption = "A little taste of Italy, right here at Collins market. 🇮🇹🍫\n\nPernigotti has been crafting chocolate since 1860. From creamy pistachio and tiramisu to raspberry-filled dark chocolate, there’s a little something for every chocolate lover.\n\n#CollinsMarket #DowntownStaunton #ShopLocal";
       post.imageNote = "Approved (Cory).";
@@ -706,10 +707,3 @@ init().catch(() => {
   message.textContent = "The drafts could not load. Open this page on a static server and refresh.";
   message.hidden = false;
 });
-
-
-
-
-
-
-
