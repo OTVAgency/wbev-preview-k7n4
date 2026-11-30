@@ -422,8 +422,8 @@ async function init() {
     }
     if (post.id === "cm-2026-11-30-story") {
       post.image = "";
-      post.video = "Collins-Market-Parade-Story-v1.mp4";
-      post.poster = "parade-story-v1-poster.jpg";
+      post.video = "Collins-Market-Parade-Story-v2.mp4";
+      post.poster = "parade-story-v2-poster.jpg";
       post.graphicNeeded = false;
       post.imageNote = "Ready for review";
       post.placeholders = [];
