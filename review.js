@@ -652,6 +652,41 @@ async function init() {
     label.style.cssText='display:block;padding:10px 14px;border:1px solid #50745a;border-radius:8px;background:#e8f2e9;color:#24432e;font-weight:700;';
     review.card.prepend(label);
   }
+  const scheduledTab=document.createElement('button');
+  scheduledTab.type='button';scheduledTab.id='tab-scheduled';scheduledTab.setAttribute('role','tab');
+  scheduledTab.setAttribute('aria-controls','panel-scheduled');scheduledTab.setAttribute('aria-selected','false');
+  scheduledTab.textContent='Scheduled posts ('+Object.keys(scheduledCards).length+')';
+  byId('tab-january').after(scheduledTab);
+  const scheduledPanel=document.createElement('section');scheduledPanel.id='panel-scheduled';scheduledPanel.hidden=true;
+  scheduledPanel.setAttribute('role','tabpanel');scheduledPanel.setAttribute('aria-labelledby','tab-scheduled');
+  const scheduledHeading=document.createElement('h2');scheduledHeading.textContent='Scheduled posts';
+  const scheduledInfo=document.createElement('p');scheduledInfo.textContent='Approved and queued for Facebook and Instagram. All times are Eastern. Contact Cory if a scheduled post needs a change.';
+  scheduledPanel.append(scheduledHeading,scheduledInfo);
+  byId('panel-january').after(scheduledPanel);
+  for(const review of reviews) if(scheduledCards[review.post.id]) {
+    const copy=review.card.cloneNode(true);
+    copy.removeAttribute('id');copy.removeAttribute('aria-labelledby');
+    copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    copy.querySelectorAll('fieldset,.notes-label,.graphic-label,.error,.confirm,.day-upload-link,.day-upload-note,button').forEach(el=>el.remove());
+    const caption=copy.querySelector('figcaption');if(caption)caption.textContent='Approved graphic';
+    scheduledPanel.append(copy);
+    review.card.hidden=true;review.card.dataset.scheduled='true';
+  }
+  const previousShowTab=showTab;
+  showTab=function(name) {
+    previousShowTab(name==='scheduled'?'december':name);
+    const scheduled=name==='scheduled';
+    scheduledPanel.hidden=!scheduled;
+    scheduledTab.setAttribute('aria-selected',String(scheduled));
+    if(scheduled) {
+      byId('tab-december').setAttribute('aria-selected','false');
+      byId('panel-december').hidden=true;
+      byId('subtitle').textContent='Approved and scheduled content';
+      byId('intro').textContent='These posts are queued to go out on the dates below. Use December or January to review the remaining drafts.';
+    }
+    document.querySelectorAll('button').forEach(b=>{if(b.textContent==='Review posts')b.hidden=scheduled;});
+  };
+  scheduledTab.addEventListener('click',()=>showTab('scheduled'));
 
   installReviewFlow(reviews);
 }
@@ -711,7 +746,7 @@ function installReviewFlow(reviews) {
   function begin(review, button) {
     opener = button;
     const january = review.post.id.startsWith("jan-");
-    queue = reviews.filter(r => r.post.id.startsWith("jan-") === january);
+    queue = reviews.filter(r => !r.card.dataset.scheduled && r.post.id.startsWith("jan-") === january);
     openCard(review);
   }
   // Each decision stays attached to its original date and caption.
@@ -736,7 +771,7 @@ function installReviewFlow(reviews) {
   dialog.querySelector(".finish-review").addEventListener("click", () => { if (validCurrent()) summary(); });
   start.addEventListener("click", () => {
     const january = byId("tab-january").getAttribute("aria-selected") === "true";
-    const month = reviews.filter(r => r.post.id.startsWith("jan-") === january);
+    const month = reviews.filter(r => !r.card.dataset.scheduled && r.post.id.startsWith("jan-") === january);
     begin(month.find(r => !r.decision()) || month[0], start);
   });
   summaryButton.addEventListener("click", () => { opener = summaryButton; summary(); });
