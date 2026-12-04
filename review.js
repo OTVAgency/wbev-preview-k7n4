@@ -28,7 +28,7 @@ function showTab(name) {
   byId("panel-january").hidden = !isJanuary;
   document.querySelector(".progress-row").classList.toggle("january-view", isJanuary);
   document.body.classList.toggle("january-view", isJanuary);
-  byId("subtitle").textContent = isJanuary ? "January 2027 game plan" : "November 30 and December 2026 drafts";
+  byId("subtitle").textContent = isJanuary ? "January 2027 game plan" : "December 2026 drafts";
   if (decemberIntro) byId("intro").textContent = isJanuary ? januaryIntro : decemberIntro;
   const hint = byId("upload-hint");
   if (hint) {
