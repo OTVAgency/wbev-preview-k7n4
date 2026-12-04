@@ -582,6 +582,15 @@ async function init() {
     post.placeholders = requests;
     post.previewLabel = label;
     if(clientRevisions[post.id]) Object.assign(post,clientRevisions[post.id]);
+    // Bind the approved final reel to this review card; keep release approval separate.
+    if (post.id === "cm-2026-12-04") {
+      post.video = "https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Hotel-24-South-Reel-v7-review.mp4";
+      post.poster = "https://otvagency.github.io/wbev-preview-k7n4/assets/nov-14-branding-r4.jpg";
+      post.graphicNeeded = false;
+      post.imageNote = "Final Hotel 24 South reel · 41 seconds · Ready for review";
+      post.previewLabel = "Final reel for review";
+      post.placeholders = ["Please confirm permission to use the historic photos and tour footage before posting."];
+    }
     const review = renderPost(post);
     if (!post.published) reviews.push(review);
     posts.append(review.card);
