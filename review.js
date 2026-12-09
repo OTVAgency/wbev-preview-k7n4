@@ -700,9 +700,9 @@ async function init() {
   const revisedPending=new Set(['cm-2026-12-09','cm-2026-12-23','cm-2026-12-23-gift-card']);
   for(const review of reviews){
     if(review.card.dataset.scheduled || review.card.dataset.published)continue;
-    if(review.post.id==='cm-2026-12-11'){
+    if(['cm-2026-12-11','jan-2027-01-01'].includes(review.post.id)){
       review.card.dataset.production='true';
-      const label=document.createElement('p');label.className='production-label';label.textContent='Needs Graphic';
+      const label=document.createElement('p');label.className='production-label';label.textContent=review.post.id==='jan-2027-01-01'?'Needs Photo':'Needs Graphic';
       label.style.cssText='padding:10px 14px;border:1px solid #80766b;border-radius:8px;background:#eee9e2;color:#4b4238;font-weight:800;';
       review.card.prepend(label);continue;
     }
