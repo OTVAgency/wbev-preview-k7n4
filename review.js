@@ -697,9 +697,15 @@ async function init() {
     }
     tab.addEventListener('click',()=>showTab(group.name));
   }
-  const revisedPending=new Set(['cm-2026-12-09','cm-2026-12-11','cm-2026-12-23','cm-2026-12-23-gift-card']);
+  const revisedPending=new Set(['cm-2026-12-09','cm-2026-12-23','cm-2026-12-23-gift-card']);
   for(const review of reviews){
     if(review.card.dataset.scheduled || review.card.dataset.published)continue;
+    if(review.post.id==='cm-2026-12-11'){
+      review.card.dataset.production='true';
+      const label=document.createElement('p');label.className='production-label';label.textContent='Needs Graphic';
+      label.style.cssText='padding:10px 14px;border:1px solid #80766b;border-radius:8px;background:#eee9e2;color:#4b4238;font-weight:800;';
+      review.card.prepend(label);continue;
+    }
     const label=document.createElement('p');label.className='needs-review-label';
     label.textContent=revisedPending.has(review.post.id)?'Revised • Needs Review':'Needs Review';
     label.style.cssText='display:block;padding:10px 14px;margin:0 0 12px;border:1px solid #946416;border-radius:8px;background:#fff2d5;color:#67420b;font-weight:800;';
@@ -776,11 +782,12 @@ function installReviewFlow(reviews) {
   function begin(review, button) {
     opener = button;
     const january = review.post.id.startsWith("jan-");
-    queue = reviews.filter(r => !r.card.dataset.scheduled && !r.card.dataset.published && r.post.id.startsWith("jan-") === january);
+    queue = reviews.filter(r => !r.card.dataset.scheduled && !r.card.dataset.published && !r.card.dataset.production && r.post.id.startsWith("jan-") === january);
     openCard(review);
   }
   // Each decision stays attached to its original date and caption.
   for (const review of reviews) {
+    if(review.card.dataset.production)continue;
     const button = document.createElement("button");
     button.type = "button"; button.className = "primary review-card-button"; button.textContent = "Review";
     button.setAttribute("aria-label", "Review " + review.post.date + " " + review.post.title);
@@ -801,7 +808,7 @@ function installReviewFlow(reviews) {
   dialog.querySelector(".finish-review").addEventListener("click", () => { if (validCurrent()) summary(); });
   start.addEventListener("click", () => {
     const january = byId("tab-january").getAttribute("aria-selected") === "true";
-    const month = reviews.filter(r => !r.card.dataset.scheduled && !r.card.dataset.published && r.post.id.startsWith("jan-") === january);
+    const month = reviews.filter(r => !r.card.dataset.scheduled && !r.card.dataset.published && !r.card.dataset.production && r.post.id.startsWith("jan-") === january);
     begin(month.find(r => !r.decision()) || month[0], start);
   });
   summaryButton.addEventListener("click", () => { opener = summaryButton; summary(); });
