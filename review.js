@@ -669,7 +669,7 @@ async function init() {
   // Presentation metadata only. Publication verified against Buffer sent records.
   const statusGroups = [
     {name:'scheduled', title:'Scheduled posts', intro:'Approved and queued for Facebook and Instagram. All times are Eastern. Contact Cory if a scheduled post needs a change.', cards:{'cm-2026-12-10':'December 10','cm-2026-12-14':'December 14','cm-2026-12-16':'December 16','cm-2026-12-18':'December 18'}},
-    {name:'published', title:'Published posts', intro:'Confirmed published to Facebook and Instagram. Stories may no longer be visible after 24 hours; these previews keep a record of what went out.', cards:{'cm-2026-12-04':'December 4','cm-2026-12-05':'December 5','cm-2026-12-07':'December 7'}}
+    {name:'published', title:'Published archive', intro:'Confirmed published to Facebook and Instagram. Stories may no longer be visible after 24 hours; these previews keep a record of what went out.', cards:{'cm-2026-12-04':'December 4','cm-2026-12-05':'December 5','cm-2026-12-07':'December 7'}}
   ];
   let lastTab=byId('tab-january'), lastPanel=byId('panel-january');
   for (const group of statusGroups) {
@@ -677,7 +677,7 @@ async function init() {
     const tab=document.createElement('button');
     tab.type='button';tab.id='tab-'+group.name;tab.setAttribute('role','tab');
     tab.setAttribute('aria-controls','panel-'+group.name);tab.setAttribute('aria-selected','false');
-    tab.textContent=group.title+' ('+items.length+')';lastTab.after(tab);lastTab=tab;
+    tab.textContent=group.name==='published'?group.title:group.title+' ('+items.length+')';lastTab.after(tab);lastTab=tab;
     const panel=document.createElement('section');panel.id='panel-'+group.name;panel.hidden=true;
     panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);
     const heading=document.createElement('h2');heading.textContent=group.title;
