@@ -697,6 +697,14 @@ async function init() {
     }
     tab.addEventListener('click',()=>showTab(group.name));
   }
+  const revisedPending=new Set(['cm-2026-12-09','cm-2026-12-11','cm-2026-12-23','cm-2026-12-23-gift-card']);
+  for(const review of reviews){
+    if(review.card.dataset.scheduled || review.card.dataset.published)continue;
+    const label=document.createElement('p');label.className='needs-review-label';
+    label.textContent=revisedPending.has(review.post.id)?'Revised • Needs Review':'Needs Review';
+    label.style.cssText='display:block;padding:10px 14px;margin:0 0 12px;border:1px solid #946416;border-radius:8px;background:#fff2d5;color:#67420b;font-weight:800;';
+    review.card.prepend(label);
+  }
   const previousShowTab=showTab;
   showTab=function(name) {
     const group=statusGroups.find(g=>g.name===name);
