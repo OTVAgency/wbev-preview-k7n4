@@ -350,6 +350,8 @@ async function init() {
     id: 'cm-' + date, date, dateLabel: new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(date)), title,type,series,caption,platform:'Facebook + Instagram',image:image || '',imageNote:(image ? 'Existing preview. ' : 'Graphic needed. ') + note,placeholders:[note],graphicNeeded:!image,existing:false
   }));
   for (const post of data.posts) {
+    // Approved coffee creative moved to January 6; December receipt retained in calendar.
+    if(post.id === "cm-2026-12-09") continue;
     if (post.date === "2026-11-30") {
       post.id = post.type === "Story" ? "cm-2026-11-30-story" : "cm-2026-11-30-post";
     }
@@ -373,6 +375,8 @@ async function init() {
   "2026-12-31": "Exterior store photo proposed for the thank-you post; final visual needed."
 };
   for (const post of data.posts) {
+    // Approved coffee creative moved to January 6; December receipt retained in calendar.
+    if(post.id === "cm-2026-12-09") continue;
     if (revisionNotes[post.date]) {
       post.imageNote = revisionNotes[post.date];
       post.placeholders = [revisionNotes[post.date]];
@@ -475,6 +479,8 @@ async function init() {
   const posts = byId("posts");
   const reviews = [];
   for (const post of data.posts) {
+    // Approved coffee creative moved to January 6; December receipt retained in calendar.
+    if(post.id === "cm-2026-12-09") continue;
     // Keep production instructions out of the client review cards.
     const clientNotes = {
   "cm-2026-11-30-story": [
@@ -698,7 +704,7 @@ async function init() {
     tab.addEventListener('click',()=>showTab(group.name));
   }
   const revisedPending=new Set(['cm-2026-12-21','cm-2026-12-23','cm-2026-12-25','cm-2026-12-28']);
-  const richApproved=new Set(['cm-2026-12-09','cm-2026-12-23-gift-card']);
+  const richApproved=new Set(['jan-2027-01-06','cm-2026-12-23-gift-card']);
   const captionApproved=new Set(['cm-2026-12-24','cm-2026-12-31']);
   for(const review of reviews){
     if(review.card.dataset.scheduled || review.card.dataset.published)continue;
