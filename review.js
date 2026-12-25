@@ -6,7 +6,7 @@ const mailtoLimit = 1800;
 let downloadUrl;
 let uploadFolderUrl = "";
 let decemberIntro = "";
-const januaryIntro = "Hi Rich! Let’s finalize December’s content and get a head start on January. Review the proposed posts, share any changes, and upload graphics you’d like us to use. When you’re finished, send your feedback so we can get everything ready.";
+const januaryIntro = "Hi Rich! Please review the January drafts and share any changes or photos. You can send all your feedback at once.";
 
 function setUploadLinks(url) {
   uploadFolderUrl = url;
@@ -28,7 +28,7 @@ function showTab(name) {
   byId("panel-january").hidden = !isJanuary;
   document.querySelector(".progress-row").classList.toggle("january-view", isJanuary);
   document.body.classList.toggle("january-view", isJanuary);
-  byId("subtitle").textContent = isJanuary ? "January 2027 game plan" : "December 2026 drafts";
+  byId("subtitle").textContent = isJanuary ? "January 2027 game plan" : "December 2026";
   if (decemberIntro) byId("intro").textContent = isJanuary ? januaryIntro : decemberIntro;
   const hint = byId("upload-hint");
   if (hint) {
@@ -456,28 +456,28 @@ async function init() {
 
   Object.assign(data.posts[0], {published:true,graphicNeeded:false,placeholders:[],title:"The Wharf with no water? · Published",caption:"Final v5 video with embedded narration and captions. Published to Facebook and Instagram Stories on November 27.",imageNote:"Published November 27: Facebook at 1:45 p.m. and Instagram at 1:46 p.m. Eastern. Stories only.",existing:true,existingNote:"Completed. Included for reference; no new approval is needed."});
   data.posts[0].sources = [{label:'Watch the final Wharf video (v5)',url:'https://drive.google.com/file/d/1Q43W8leymZKbnm9j2f5eKH2-g_3hDK4X/view'},{label:'Virginia DHR: Wharf Area Historic District',url:'https://www.dhr.virginia.gov/historic-registers/132-0014/'}];
-  data.intro = "Hi Rich! Let’s finalize December’s content and get a head start on January. Review the proposed posts, share any changes, and upload graphics you’d like us to use. When you’re finished, send your feedback so we can get everything ready.";
-  document.querySelector('.publication-note').textContent = 'Review the drafts and share your feedback. Nothing publishes automatically.';
+  data.intro = "Hi Rich! There’s nothing left to review for December. Choose Scheduled posts to see what’s coming up or Published archive to see what went out.";
+  document.querySelector('.publication-note').textContent = 'You can still reach out to Cory if a scheduled post needs a change.';
   // Distinct gift-card ID prevents feedback from mapping to the holiday-hours Story.
   data.posts.push({"id":"cm-2026-12-23-gift-card","date":"2026-12-23","dateLabel":"Wednesday, December 23","title":"A last-minute Christmas gift","type":"Post","series":"Christmas gift idea","caption":"Still looking for a little something for someone on your list?\n\nA Collins Market gift card lets them choose their own favorites. A thoughtful local gift, just in time for Christmas.","platform":"Facebook + Instagram","image":"","imageNote":"Use the existing Collins Market gift-card graphic after confirming it is current. Gift cards, purchase details and final artwork still need confirmation.","placeholders":["Cory's date/concept direction: December 23. Final artwork and caption require review; nothing scheduled.","Gift-card feedback goes in the form's General Feedback, labeled Dec 23 gift card. The separate Dec 23 decision is for the holiday-hours Story."],"graphicNeeded":true,"existing":false});
   data.posts.sort((a,b) => a.date.localeCompare(b.date));
   data.posts = data.posts.filter((post) => post.date === "2026-11-30" || post.date.startsWith("2026-12"));
-  const clientRevisions={"cm-2026-12-05":{"title":"Saturday in Staunton: holiday happenings","caption":"Make a day of downtown this Saturday.\n\nSanta’s Candy Cane Courtyard starts at 9 AM at City National Bank. The Historic Staunton Foundation Holiday House Tour runs noon–6 PM and is ticketed.\n\nExplore, shop local, and make Collins Market part of your Saturday stroll.","type":"Story","platform":"Facebook + Instagram","image":"","video":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Saturday-Dec5-Stabilized-Music-v5.mp4","poster":"https://otvagency.github.io/wbev-preview-k7n4/saturday-dec5-v5-poster.jpg","graphicNeeded":false,"imageNote":"14.5-second Story with music · Ready for review","placeholders":[],"previewLabel":"Final Story for review","sources":[{"label":"Open or download the final Story","url":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Saturday-Dec5-Stabilized-Music-v5.mp4"},{"label":"Visit Staunton: holiday events","url":"https://visitstaunton.com/stauntons-holiday-events-and-happenings/"},{"label":"Historic Staunton Foundation: Holiday House Tour","url":"https://www.historicstaunton.org/"}]},"cm-2026-12-07":{"image":"calypso-store-table-v6.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":["Please confirm these products are in stock."]},"cm-2026-12-09":{"caption":"A taste of downtown.","imageNote":"Revised caption for review","placeholders":[]},"cm-2026-12-10":{"title":"Staff favorite: Skittles Flavour Flip","caption":"A staff favorite with a little twist. 🌈\n\nHave you tried Skittles Flavour Flip?","image":"staff-favorite-skittles-v2.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":["Please confirm these products are in stock."]},"cm-2026-12-11":{"title":"Downtown Fact Friday: Our Big Dig","caption":"A little downtown history, right under your feet.\n\nStaunton’s “Our Big Dig” brought improvements above and below Beverley Street, including brick sidewalks, granite curbs and underground utilities.\n\nNext time you’re downtown, take a closer look. Do you remember the work?","imageNote":"Cory is working on this post. It will be ready for review once the creative is finished.","placeholders":[],"previewLabel":"In Production"},"cm-2026-12-14":{"title":"This or That: Honey BBQ vs. Original","caption":"Honey BBQ or Original?\n\nWhich Martin’s Kettle Gold bag are you reaching for?","image":"martins-chips-daylight-v2.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":["Please confirm these products are in stock."]},"cm-2026-12-18":{"image":"holiday-font-v2.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":[]},"cm-2026-12-23":{"caption":"Holiday hours at Collins Market:\n\nThursday, December 24: Normal hours\nFriday, December 25: 5–9 PM\nSaturday, December 26: 11 AM–11 PM","image":"","graphicNeeded":false,"placeholders":[],"imageNote":"Revised Christmas Day hours: 5–9 PM • Needs Review","previewLabel":"Needs Review","video":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Holiday-Hours-Story-v2.mp4","poster":"https://otvagency.github.io/wbev-preview-k7n4/holiday-hours-story-v2-poster.jpg","type":"Story"},"cm-2026-12-23-gift-card":{"image":"https://otvagency.github.io/wbev-preview-k7n4/gift-card-casual-v3.png","graphicNeeded":false,"placeholders":[],"imageNote":"Scheduled for December 23 at 6:00 PM ET","previewLabel":"Approved creative"},"cm-2026-12-21":{"image":"https://otvagency.github.io/wbev-preview-k7n4/this-or-that-chips-dec21-v5.png","graphicNeeded":false,"placeholders":[],"imageNote":"Facebook added an AI label to some of our recent posts. I rebuilt both This or That graphics in Canva using the original photos you sent, so the packaging looks just as it does in the store. Facebook still decides when to show a label.","previewLabel":"Revised graphic for review"},"cm-2026-12-25":{"image":"","graphicNeeded":false,"placeholders":[],"imageNote":"15-second Christmas Story with music. Tap play to watch with sound.","previewLabel":"Animated Christmas Story for review","video":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Christmas-Story.mp4","poster":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Christmas-Story-poster.jpg","type":"Story"},"cm-2026-12-28":{"image":"https://otvagency.github.io/wbev-preview-k7n4/this-or-that-snak-club-dec28-v5.png","graphicNeeded":false,"placeholders":[],"imageNote":"Facebook added an AI label to some of our recent posts. I rebuilt both This or That graphics in Canva using the original photos you sent, so the packaging looks just as it does in the store. Facebook still decides when to show a label.","previewLabel":"Revised graphic for review"}};
+  const clientRevisions={"cm-2026-12-05":{"title":"Saturday in Staunton: holiday happenings","caption":"Make a day of downtown this Saturday.\n\nSanta’s Candy Cane Courtyard starts at 9 AM at City National Bank. The Historic Staunton Foundation Holiday House Tour runs noon–6 PM and is ticketed.\n\nExplore, shop local, and make Collins Market part of your Saturday stroll.","type":"Story","platform":"Facebook + Instagram","image":"","video":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Saturday-Dec5-Stabilized-Music-v5.mp4","poster":"https://otvagency.github.io/wbev-preview-k7n4/saturday-dec5-v5-poster.jpg","graphicNeeded":false,"imageNote":"14.5-second Story with music · Ready for review","placeholders":[],"previewLabel":"Final Story for review","sources":[{"label":"Open or download the final Story","url":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Saturday-Dec5-Stabilized-Music-v5.mp4"},{"label":"Visit Staunton: holiday events","url":"https://visitstaunton.com/stauntons-holiday-events-and-happenings/"},{"label":"Historic Staunton Foundation: Holiday House Tour","url":"https://www.historicstaunton.org/"}]},"cm-2026-12-07":{"image":"calypso-store-table-v6.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":["Please confirm these products are in stock."]},"cm-2026-12-09":{"caption":"A taste of downtown.","imageNote":"Revised caption for review","placeholders":[]},"cm-2026-12-10":{"title":"Staff favorite: Skittles Flavour Flip","caption":"A staff favorite with a little twist. 🌈\n\nHave you tried Skittles Flavour Flip?","image":"staff-favorite-skittles-v2.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":["Please confirm these products are in stock."]},"cm-2026-12-11":{"title":"Downtown Fact Friday: Our Big Dig","caption":"A little downtown history, right under your feet.\n\nStaunton’s “Our Big Dig” brought improvements above and below Beverley Street, including brick sidewalks, granite curbs and underground utilities.\n\nNext time you’re downtown, take a closer look. Do you remember the work?","imageNote":"Cory is working on this post. It will be ready for review once the creative is finished.","placeholders":[],"previewLabel":"In Production"},"cm-2026-12-14":{"title":"This or That: Honey BBQ vs. Original","caption":"Honey BBQ or Original?\n\nWhich Martin’s Kettle Gold bag are you reaching for?","image":"martins-chips-daylight-v2.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":["Please confirm these products are in stock."]},"cm-2026-12-18":{"image":"holiday-font-v2.png","graphicNeeded":false,"imageNote":"Revised graphic for review","placeholders":[]},"cm-2026-12-23":{"caption":"Holiday hours at Collins Market:\n\nThursday, December 24: Normal hours\nFriday, December 25: 5–9 PM\nSaturday, December 26: 11 AM–11 PM","image":"","graphicNeeded":false,"placeholders":[],"imageNote":"Holiday hours for December 24 through 26.","previewLabel":"Scheduled Story","video":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Holiday-Hours-Story-v2.mp4","poster":"https://otvagency.github.io/wbev-preview-k7n4/holiday-hours-story-v2-poster.jpg","type":"Story","date":"2026-12-25","dateLabel":"Friday, December 25"},"cm-2026-12-23-gift-card":{"image":"https://otvagency.github.io/wbev-preview-k7n4/gift-card-casual-v3.png","graphicNeeded":false,"placeholders":[],"imageNote":"Published December 23","previewLabel":"Published creative","sources":[{"label":"View on Facebook","url":"https://www.facebook.com/122222985446527908/posts/122226792878527908"},{"label":"View on Instagram","url":"https://www.instagram.com/p/DhTxRTmoLPv/"}]},"cm-2026-12-21":{"image":"https://otvagency.github.io/wbev-preview-k7n4/this-or-that-chips-dec21-v1.png","graphicNeeded":false,"placeholders":[],"imageNote":"Instagram artwork shown. Facebook used the updated clocktower logo.","previewLabel":"Published creative","sources":[{"label":"View on Facebook","url":"https://www.facebook.com/122222985446527908/posts/122226586622527908"},{"label":"View on Instagram","url":"https://www.instagram.com/p/DhOnBymjX6I/"}]},"cm-2026-12-25":{"image":"","graphicNeeded":false,"placeholders":[],"imageNote":"15-second Christmas Story with music. Tap play to watch with sound.","previewLabel":"Published Story","video":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Christmas-Story.mp4","poster":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Christmas-Story-poster.jpg","type":"Story"},"cm-2026-12-28":{"image":"https://otvagency.github.io/wbev-preview-k7n4/Collins-Market-Dec-28-Snak-Club-v6.png","graphicNeeded":false,"placeholders":[],"imageNote":"Snak Club with the Collins Market clocktower logo.","previewLabel":"Scheduled creative"}};
   // New photos for review. Retain the original post IDs and captions for feedback.
   Object.assign(clientRevisions, {
     "cm-2026-12-24": {"image":"Collins-Market-Dec-24-Christmas-Eve.png","graphicNeeded":false,"placeholders":[],"imageNote":"The Christmas lights in the market window, January 2025.","previewLabel":"Graphic for review"},
-    "cm-2026-12-30": {"image":"Collins-Market-Dec-30-Store-Moment.png","graphicNeeded":false,"placeholders":[],"imageNote":"A summer stop at Collins Market, June 2026.","previewLabel":"Story for review"},
-    "cm-2026-12-31": {"image":"Collins-Market-Dec-31-Thank-You-Staunton.png","graphicNeeded":false,"placeholders":[],"imageNote":"The market and clocktower on a snowy evening, January 2025.","previewLabel":"Graphic for review"}
+    "cm-2026-12-30": {"image":"Collins-Market-Dec-30-Store-Moment.png","graphicNeeded":false,"placeholders":[],"imageNote":"A summer stop at Collins Market, June 2026.","previewLabel":"Scheduled Story"},
+    "cm-2026-12-31": {"image":"Collins-Market-Dec-31-Thank-You-Staunton.png","graphicNeeded":false,"placeholders":[],"imageNote":"The market and clocktower on a snowy evening, January 2025.","previewLabel":"Scheduled creative"}
   });
   for(const post of data.posts) if(clientRevisions[post.id]) Object.assign(post,clientRevisions[post.id]);
-  data.posts = data.posts.filter(post => post.date >= "2026-12-03" && post.date.startsWith("2026-12") && post.id !== "cm-2026-12-11");
+  data.posts = data.posts.filter(post => post.date >= "2026-12-03" && post.date.startsWith("2026-12") && post.id !== "cm-2026-12-11" && post.id !== "cm-2026-12-24");
   document.querySelector('button[type="submit"]').textContent = 'Create review summary';
   const overview = document.createElement('section');
   overview.className = 'details panel';
   const heading = document.createElement('h2');
-  heading.textContent = 'The December direction';
+  heading.textContent = 'December at Collins Market';
   const detail = document.createElement('p');
-  detail.textContent = 'Warm store photography, downtown history and product comparisons. Please review the captions and upload new photos for the dates marked Needs new graphic.';
+  detail.textContent = 'The holiday hours Story is set for Christmas Day. We’ll close out the month with a Snak Club vote on December 28, a favorite store moment on December 30 and a thank-you to Staunton on December 31.';
   overview.append(heading,detail);
   byId('posts').before(overview);
   decemberIntro = data.intro;
@@ -663,7 +663,7 @@ async function init() {
   form.hidden = false;
   byId("tab-december").addEventListener("click", () => showTab("december"));
   byId("tab-january").addEventListener("click", () => showTab("january"));
-  showTab(location.hash === "#january" ? "january" : "december");
+  const initialTab = location.hash.slice(1);
   // Format badges are display-only, preserving reviewed content versions.
   for (const card of document.querySelectorAll('article.post')) {
     const metadata=card.querySelector('.metadata');
@@ -680,8 +680,8 @@ async function init() {
   }
   // Presentation metadata only. Publication verified against Buffer sent records.
   const statusGroups = [
-    {name:'scheduled', title:'Scheduled posts', intro:'Approved and queued for Facebook and Instagram. All times are Eastern. Contact Cory if a scheduled post needs a change.', cards:{'cm-2026-12-23-gift-card':'December 23 at 6:00 PM ET','jan-2027-01-06':'January 6 at 11:00 AM ET'}},
-    {name:'published', title:'Published archive', intro:'Confirmed published to Facebook and Instagram. Stories may no longer be visible after 24 hours; these previews keep a record of what went out.', cards:{'cm-2026-12-04':'December 4','cm-2026-12-05':'December 5','cm-2026-12-07':'December 7','cm-2026-12-10':'December 10','cm-2026-12-14':'December 14','cm-2026-12-16':'December 16','cm-2026-12-18':'December 18'}}
+    {name:'scheduled', title:'Scheduled posts', intro:'These posts are queued for Facebook and Instagram. All times are Eastern.', cards:{'cm-2026-12-23':'December 25 at 4:00 PM ET','cm-2026-12-28':'December 28 at 6:00 PM ET','cm-2026-12-30':'December 30 at 4:00 PM ET','cm-2026-12-31':'December 31 at 4:00 PM ET','jan-2027-01-06':'January 6 at 11:00 AM ET'}},
+    {name:'published', title:'Published archive', intro:'Confirmed published to Facebook and Instagram. Stories may no longer be visible after 24 hours.', cards:{'cm-2026-12-04':'December 4','cm-2026-12-05':'December 5','cm-2026-12-07':'December 7','cm-2026-12-10':'December 10','cm-2026-12-14':'December 14','cm-2026-12-16':'December 16','cm-2026-12-18':'December 18','cm-2026-12-21':'December 21','cm-2026-12-23-gift-card':'December 23','cm-2026-12-25':'December 25'}}
   ];
   let lastTab=byId('tab-january'), lastPanel=byId('panel-january');
   for (const group of statusGroups) {
@@ -704,9 +704,10 @@ async function init() {
       label.textContent=(group.name==='published'?'Published · ':'Scheduled · ')+group.cards[review.post.id]+' · Facebook + Instagram';
       label.style.cssText='display:block;padding:10px 14px;border:1px solid #50745a;border-radius:8px;background:#e8f2e9;color:#24432e;font-weight:700;';
       copy.prepend(label);
-      const caption=copy.querySelector('figcaption');if(caption)caption.textContent=group.name==='published'?'Published creative':'Approved creative';
+      const caption=copy.querySelector('figcaption');if(caption)caption.textContent=group.name==='published'?'Published creative':'Scheduled creative';
       if (caption && review.post.id === 'cm-2026-12-10') caption.textContent = 'Cover of the published Story';
       if (caption && review.post.id === 'cm-2026-12-18') caption.textContent = 'Evening holiday post. We also shared a previous Downtown Fact Friday that morning.';
+      if (caption && review.post.id === 'cm-2026-12-21') caption.textContent = review.post.imageNote;
       panel.append(copy);review.card.hidden=true;review.card.dataset[group.name]='true';
     }
     tab.addEventListener('click',()=>showTab(group.name));
@@ -753,10 +754,16 @@ async function init() {
       byId('subtitle').textContent=group.title;byId('intro').textContent=group.intro;
       history.replaceState(null,'','#'+name);
     }
-    document.querySelectorAll('button').forEach(b=>{if(['Review posts','Finish review'].includes(b.textContent)&&!b.closest('dialog'))b.hidden=!!group;});
+    document.querySelectorAll('button').forEach(b=>{if(['Review posts','Finish review'].includes(b.textContent)&&!b.closest('dialog'))b.hidden=name!=='january';});
+    byId('count').hidden = byId('progress').hidden = name !== 'january';
   };
 
-  installReviewFlow(reviews);
+  // Count only active drafts in the review queue. Keep release history read-only.
+  const activeReviews = reviews.filter(r => !r.card.dataset.scheduled && !r.card.dataset.published && !r.card.dataset.production);
+  progress.max = activeReviews.length;
+  byId("count").textContent = "0 of " + activeReviews.length + " reviewed";
+  installReviewFlow(activeReviews);
+  showTab(['january','scheduled','published'].includes(initialTab) ? initialTab : 'december');
 }
 
 // Guided review: reuse each real card, then submit one native Jotform POST.
